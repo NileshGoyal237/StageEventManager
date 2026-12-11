@@ -1,0 +1,161 @@
+{
+  "$name": "StageSync Design Tokens",
+  "$version": "1.0.0",
+  "color": {
+    "ink":        { "$value": "#170F10", "$type": "color", "$description": "Coffee Bean. Primary text, live cards, primary buttons, icons" },
+    "sand":       { "$value": "#D2D0B2", "$type": "color", "$description": "Sand Dune. Secondary surfaces, up-next card, hall cards, chips, highlights" },
+    "bg":         { "$value": "#E0E0E0", "$type": "color", "$description": "Alabaster Grey. Page background" },
+    "on-ink":     { "$value": "#E0E0E0", "$type": "color", "$description": "Text on ink surfaces" },
+    "on-sand":    { "$value": "#170F10", "$type": "color", "$description": "Text on sand surfaces" },
+    "ink-60":     { "$value": "rgba(23,15,16,0.60)", "$type": "color", "$description": "Secondary text" },
+    "ink-45":     { "$value": "rgba(23,15,16,0.45)", "$type": "color", "$description": "Tertiary text, eyebrow labels, table headers" },
+    "ink-15":     { "$value": "rgba(23,15,16,0.15)", "$type": "color", "$description": "Hairline borders and dividers" },
+    "on-ink-60":  { "$value": "rgba(224,224,224,0.60)", "$type": "color", "$description": "Secondary text on ink surfaces" },
+    "on-ink-20":  { "$value": "rgba(224,224,224,0.20)", "$type": "color", "$description": "Progress track on ink surfaces" },
+    "sand-50":    { "$value": "rgba(210,208,178,0.50)", "$type": "color", "$description": "Soft sand tint (row hover, disabled)" }
+  },
+  "font": {
+    "family": {
+      "sans": { "$value": "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif", "$type": "fontFamily" }
+    },
+    "weight": {
+      "regular":  { "$value": 400, "$type": "fontWeight" },
+      "medium":   { "$value": 500, "$type": "fontWeight" },
+      "semibold": { "$value": 600, "$type": "fontWeight" }
+    },
+    "style": {
+      "display-xl": { "size": "56px", "lineHeight": "60px", "weight": 600, "letterSpacing": "-0.03em", "$description": "Desktop hero heading 'On stage now'" },
+      "display":    { "size": "36px", "lineHeight": "40px", "weight": 600, "letterSpacing": "-0.025em", "$description": "Mobile hero heading" },
+      "h2":         { "size": "28px", "lineHeight": "32px", "weight": 600, "letterSpacing": "-0.02em", "$description": "Section titles 'Schedule', 'Where to sit'" },
+      "card-title-lg": { "size": "28px", "lineHeight": "32px", "weight": 600, "letterSpacing": "-0.02em", "$description": "Live card title desktop" },
+      "card-title": { "size": "22px", "lineHeight": "26px", "weight": 600, "letterSpacing": "-0.015em", "$description": "Live card title mobile, hall name" },
+      "numeric-lg": { "size": "28px", "lineHeight": "32px", "weight": 600, "letterSpacing": "-0.02em", "$description": "'15 min' countdown" },
+      "countdown-xl": { "size": "72px", "lineHeight": "76px", "weight": 600, "letterSpacing": "-0.03em", "$description": "Single-session countdown numerals" },
+      "body":       { "size": "14px", "lineHeight": "20px", "weight": 400, "letterSpacing": "0" },
+      "body-medium": { "size": "14px", "lineHeight": "20px", "weight": 500, "letterSpacing": "0" },
+      "caption":    { "size": "12px", "lineHeight": "16px", "weight": 400, "letterSpacing": "0" },
+      "eyebrow":    { "size": "10px", "lineHeight": "14px", "weight": 500, "letterSpacing": "0.14em", "textTransform": "uppercase", "$description": "'THE LIVE PROGRAMME', '01 / WHAT'S ON', 'HALL 01', table headers" },
+      "pill":       { "size": "11px", "lineHeight": "14px", "weight": 500, "letterSpacing": "0.02em" },
+      "button":     { "size": "14px", "lineHeight": "20px", "weight": 500, "letterSpacing": "0" }
+    }
+  },
+  "space": {
+    "1": { "$value": "4px",  "$type": "dimension" },
+    "2": { "$value": "8px",  "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "5": { "$value": "20px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" },
+    "10": { "$value": "40px", "$type": "dimension" },
+    "12": { "$value": "48px", "$type": "dimension" },
+    "16": { "$value": "64px", "$type": "dimension" }
+  },
+  "radius": {
+    "sm":   { "$value": "6px",    "$type": "dimension", "$description": "Table row highlight, small inputs" },
+    "md":   { "$value": "12px",   "$type": "dimension", "$description": "Buttons, inputs" },
+    "lg":   { "$value": "16px",   "$type": "dimension", "$description": "Cards (live, up next, hall)" },
+    "pill": { "$value": "9999px", "$type": "dimension", "$description": "Chips, status pills, announcement bar, progress bar" }
+  },
+  "border": {
+    "hairline": { "$value": "1px solid rgba(23,15,16,0.15)", "$type": "border" },
+    "strong":   { "$value": "1px solid #170F10", "$type": "border" }
+  },
+  "shadow": {
+    "none": { "$value": "none", "$type": "shadow", "$description": "No shadows anywhere. Depth comes from color and hairlines only" }
+  },
+  "layout": {
+    "mobile":  { "width": "390px", "paddingX": "20px", "sectionGap": "32px", "cardGap": "12px" },
+    "desktop": { "maxWidth": "1100px", "paddingX": "40px", "sectionGap": "48px", "cardGap": "16px", "columns": "2fr / 1fr for Schedule and Where to sit" },
+    "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px" },
+    "touchTarget": "44px"
+  },
+  "motion": {
+    "fast":   { "$value": "120ms", "$type": "duration" },
+    "base":   { "$value": "200ms", "$type": "duration" },
+    "easing": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" },
+    "note": "Only opacity, color and width transitions. Pulse the live dot slowly (2s). No bouncing or large movement."
+  },
+  "component": {
+    "topBar": {
+      "height": "56px", "background": "bg", "borderBottom": "hairline",
+      "left": "Wordmark 'StageSync' (semibold 14px) + event name (regular 12px, ink-60), stacked on mobile, inline with a thin divider on desktop",
+      "right": "'Log in' text button with small arrow-up-right icon"
+    },
+    "announcementBar": {
+      "shape": "pill", "background": "sand", "border": "hairline", "height": "32px", "paddingX": "12px",
+      "content": "Tiny uppercase tag 'ANNOUNCEMENT' (eyebrow style), 1px vertical divider, then one-line text (caption). Rotates or truncates if several"
+    },
+    "liveCard": {
+      "background": "ink", "text": "on-ink", "radius": "lg", "padding": "20px",
+      "topRow": "Left: pulsing dot + eyebrow 'NOW LIVE'. Right: eyebrow 'HALL 01' (on-ink-60)",
+      "title": "card-title (mobile) / card-title-lg (desktop)",
+      "subtitle": "caption, on-ink-60, hall name",
+      "footer": "caption 'Started 14m ago' then 3px progress bar (track on-ink-20, fill on-ink)",
+      "mobileBehavior": "Horizontally swipeable, snap, next card peeks 24px. Below it: short dash + eyebrow 'SWIPE FOR HALLS'",
+      "desktopBehavior": "Cards sit side by side in a grid, one per hall"
+    },
+    "breakCard": {
+      "extends": "liveCard", "background": "sand", "text": "on-sand",
+      "topRow": "Eyebrow 'ON BREAK' + 'HALL 01'",
+      "title": "Break title (e.g. 'Tea Break')",
+      "footer": "'Resumes at 14:40' left, '08:00 left' right, progress bar with ink fill on ink-15 track"
+    },
+    "upNextCard": {
+      "background": "sand", "radius": "lg", "padding": "16px 20px",
+      "layout": "Left: eyebrow 'UP NEXT', title (body-medium on mobile, card-title on desktop), caption 'Main Auditorium · 14:40'. Right: eyebrow 'STARTS IN' over numeric-lg '15 min'"
+    },
+    "sectionHeader": {
+      "eyebrow": "'01 / WHAT'S ON' (eyebrow style, ink-45)",
+      "title": "h2",
+      "gap": "8px between eyebrow and title, 16px below title"
+    },
+    "filterChip": {
+      "shape": "pill", "height": "32px", "paddingX": "14px", "typography": "caption medium",
+      "states": {
+        "active": "background ink, text on-ink",
+        "hallDefault": "background sand, text ink, hairline border",
+        "plain": "transparent, hairline border, text ink"
+      }
+    },
+    "scheduleTable": {
+      "header": "eyebrow columns TIME / SESSION / STATUS, bottom hairline",
+      "row": "height 56px, bottom hairline. Time (body, tabular numbers) | title body-medium + hall caption ink-60 | status pill right-aligned",
+      "completedRow": "text opacity 50%",
+      "liveRow": "background sand, radius sm, inset 8px, no hairline",
+      "cancelledRow": "title line-through, opacity 60%"
+    },
+    "statusPill": {
+      "shape": "pill", "height": "22px", "paddingX": "10px", "typography": "pill",
+      "variants": {
+        "done": "transparent, hairline border, text ink-60",
+        "live": "background ink, text on-ink",
+        "upcoming": "background sand, text ink",
+        "cancelled": "transparent, hairline border, text ink-60"
+      }
+    },
+    "hallCard": {
+      "background": "sand", "radius": "lg", "padding": "20px", "gap": "12px",
+      "topRow": "Eyebrow 'HALL 01' left, status pill right",
+      "title": "card-title",
+      "subtitle": "caption ink-60, e.g. 'Ground floor · East wing'",
+      "seatBar": "3px pill bar, track ink-15, fill ink, width = occupied / total",
+      "footer": "Left: '48 seats open' (caption medium). Right: '76% occupied' (caption ink-60)",
+      "statusMapping": {
+        "available": "outline pill 'Available' (under 70 percent occupied)",
+        "fillingFast": "ink pill 'Filling up' (70 to 99 percent)",
+        "full": "ink pill 'Full' with seat bar full",
+        "closed": "outline pill 'Closed', card at 60% opacity"
+      }
+    },
+    "primaryButton":   { "background": "ink", "text": "on-ink", "radius": "md", "height": "44px", "paddingX": "20px" },
+    "secondaryButton": { "background": "sand", "text": "ink", "radius": "md", "height": "44px", "paddingX": "20px" },
+    "ghostButton":     { "background": "transparent", "text": "ink", "border": "hairline", "radius": "md", "height": "44px", "paddingX": "20px" },
+    "input":           { "background": "bg", "border": "hairline", "focusBorder": "strong", "radius": "md", "height": "44px", "paddingX": "14px" },
+    "choiceCard":      { "background": "sand", "radius": "lg", "padding": "20px", "selected": "border strong (1px ink) and small check icon top right", "use": "Interest selection: 'One session' / 'Multiple sessions'" },
+    "countdownBlock":  { "background": "sand", "radius": "lg", "padding": "32px", "layout": "Days, Hours, Minutes, Seconds as countdown-xl numerals with eyebrow unit labels beneath, separated by thin vertical hairlines" },
+    "seatStepper":     { "use": "Team console", "buttons": "-10 -5 -1 +1 +5 +10 as 44px ghost buttons in a row, numeric input in the middle, open/closed toggle as ink/sand switch" },
+    "sidebar":         { "use": "Team and Manager console desktop", "width": "240px", "background": "bg", "borderRight": "hairline", "item": "height 40px, radius md, active item background sand" },
+    "footer":          { "left": "Wordmark 'StageSync' (semibold 12px)", "right": "Eyebrow 'PUBLIC EVENT GUIDE'", "borderTop": "hairline", "paddingY": "20px" }
+  }
+}

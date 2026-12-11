@@ -1,0 +1,67 @@
+STAGESYNC DESIGN TOKENS (human-readable twin of designtoken.json)
+=================================================================
+
+PRINCIPLES
+- Minimal, calm, classy, editorial. Whitespace first.
+- Flat design: no shadows, no gradients, no illustrations, no emoji.
+- Depth comes only from three colors, 1px hairlines and rounded corners.
+- Big confident headings, tiny uppercase eyebrow labels, quiet body text.
+- Mobile first. Everything usable with one thumb. Min tap target 44px.
+
+COLORS (use only these and their opacity tints)
+ink        #170F10  Coffee Bean      text, live cards, primary buttons, icons
+sand       #D2D0B2  Sand Dune        up-next card, hall cards, chips, live row, break card
+bg         #E0E0E0  Alabaster Grey   page background
+ink-60     rgba(23,15,16,0.60)       secondary text
+ink-45     rgba(23,15,16,0.45)       eyebrows, table headers
+ink-15     rgba(23,15,16,0.15)       hairline borders, dividers, seat bar track
+on-ink     #E0E0E0                   text on ink surfaces
+on-ink-60  rgba(224,224,224,0.60)    secondary text on ink surfaces
+on-ink-20  rgba(224,224,224,0.20)    progress track on ink surfaces
+
+TYPOGRAPHY (Inter)
+display-xl   56/60  semibold  -0.03em   desktop hero heading
+display      36/40  semibold  -0.025em  mobile hero heading
+h2           28/32  semibold  -0.02em   section titles
+card-title   22/26  semibold  -0.015em  live card title (mobile), hall name
+card-title-lg 28/32 semibold  -0.02em   live card title (desktop)
+numeric-lg   28/32  semibold            "15 min" countdown
+countdown-xl 72/76  semibold            single-session countdown
+body         14/20  regular
+body-medium  14/20  medium
+caption      12/16  regular
+eyebrow      10/14  medium  +0.14em  UPPERCASE   labels like "NOW LIVE", "HALL 01", "01 / WHAT'S ON"
+pill         11/14  medium  +0.02em
+button       14/20  medium
+
+SPACING (px): 4, 8, 12, 16, 20, 24, 32, 40, 48, 64
+Mobile: width 390, side padding 20, section gap 32, card gap 12
+Desktop: max width 1100, side padding 40, section gap 48, card gap 16
+Schedule + Where to sit: two columns 2fr / 1fr on desktop, stacked on mobile
+
+RADIUS: sm 6 (live row), md 12 (buttons, inputs), lg 16 (cards), pill 9999 (chips, pills, bars)
+BORDERS: hairline 1px ink-15, strong 1px ink
+SHADOWS: none
+MOTION: 120ms / 200ms, cubic-bezier(0.2,0,0,1). Only fade, color and width. Live dot pulses slowly (2s).
+
+PAGE PATTERN (Public event page, matches the Figma frames)
+1. Top bar: "StageSync" + event name left, "Log in ↗" right.
+2. Announcement pill: tag "ANNOUNCEMENT" | one line of text.
+3. Eyebrow "THE LIVE PROGRAMME", heading "On stage now", right-aligned eyebrow "2 HALLS · LOCAL TIME".
+4. Live cards (ink): dot + "NOW LIVE", "HALL 01", title, hall name, "Started 14m ago", thin progress bar.
+   Mobile: swipe row with "SWIPE FOR HALLS" hint. Desktop: side by side.
+5. Break variant: card turns sand, label "ON BREAK", "Resumes at 14:40", "08:00 left".
+6. Up Next card (sand): "UP NEXT" title + hall + time, right side "STARTS IN" + "15 min".
+7. "01 / WHAT'S ON" Schedule: filter chips (All active in ink, halls in sand, categories outlined), table TIME / SESSION / STATUS.
+   Row states: Done (faded, outline pill), Live (sand row, ink pill), Upcoming (sand pill), Cancelled (strikethrough, outline pill).
+8. "02 / FIND A SEAT" Where to sit: hall cards (sand) with seat bar, "48 seats open", "76% occupied", status pill.
+9. Footer: "StageSync" left, "PUBLIC EVENT GUIDE" right, hairline above.
+
+RULES FOR NEW PAGES
+- Always open a section with an eyebrow (number / label) then an h2.
+- Page background is bg. Cards are ink (live, important) or sand (supporting). Never white.
+- One primary action per screen: ink button. Secondary: sand. Tertiary: outlined ghost.
+- Status is always shown with the pill component, never with new colors.
+- Forms: bg inputs with hairline border, strong border on focus, 44px height.
+- Consoles (team, manager) use a 240px left sidebar with active item on sand, same cards and pills.
+- Empty states: one eyebrow, one short sentence, one button. No illustrations.
