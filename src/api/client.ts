@@ -219,21 +219,17 @@ export async function updateEventLifecycle(
   return setEventStatusLifecycle(eventId, status);
 }
 
-export async function deleteDraftEvent(eventId: string): Promise<void> {
+export async function deleteEvent(eventId: string): Promise<void> {
   if (!USE_MOCK) {
     await requestJson(`/events/${encodeURIComponent(eventId)}`, {
       method: 'DELETE',
     });
     return;
   }
-  const db = loadDb();
-  db.events = db.events.filter((e) => e.id !== eventId);
-  db.halls = db.halls.filter((h) => h.event_id !== eventId);
-  db.sessions = db.sessions.filter((s) => s.event_id !== eventId);
-  db.announcements = db.announcements.filter((a) => a.event_id !== eventId);
-  db.teamMembers = db.teamMembers.filter((t) => t.event_id !== eventId);
-  saveDb(db);
+  setEventStatusLifecycle(eventId, 'CANCELLED');
 }
+
+export const deleteDraftEvent = deleteEvent;
 
 export async function regenerateQrRevision(eventId: string): Promise<EventRecord> {
   const db = loadDb();
@@ -486,6 +482,73 @@ export async function reorderHallSessions(
     return upd ? { ...s, hall_id: upd.hall_id, order: upd.order } : s;
   });
   saveDb(db);
+}
+
+/**
+ * Reorder upcoming sessions inside a single hall and automatically recalculate
+ * their estimated_start_time sequentially while preserving each duration.
+ */
+export async function reorderUpcomingHallSessions(
+  eventId: string,
+  hallId: string,
+  orderedUpcomingIds: string[],
+): Promise<MockDatabase> {
+  const snapshot = loadDb();
+  const db = loadDb();
+
+  const hallSessions = db.sessions.filter(
+    (s) => s.event_id === eventId && s.hall_id === hallId && !s.is_break,
+  );
+  const upcomingSet = new Set(orderedUpcomingIds);
+  const upcomingSessions = hallSessions.filter(
+    (s) => s.status === 'UPCOMING' && upcomingSet.has(s.id),
+  );
+
+  if (upcomingSessions.length === 0) {
+    return snapshot;
+  }
+
+  // Anchor at the earliest current start time among the sessions being reordered
+  let cursorIso = upcomingSessions.reduce((earliest, s) =>
+    Date.parse(s.estimated_start_time) < Date.parse(earliest)
+      ? s.estimated_start_time
+      : earliest,
+  upcomingSessions[0].estimated_start_time);
+
+  const byId = new Map(upcomingSessions.map((s) => [s.id, s]));
+  const nonUpcomingCount = hallSessions.filter(
+    (s) => !(s.status === 'UPCOMING' && upcomingSet.has(s.id)),
+  ).length;
+
+  const updatedById = new Map<
+    string,
+    { estimated_start_time: string; order: number }
+  >();
+
+  orderedUpcomingIds.forEach((id, idx) => {
+    const sess = byId.get(id);
+    if (!sess) return;
+    updatedById.set(id, {
+      estimated_start_time: cursorIso,
+      order: nonUpcomingCount + idx + 1,
+    });
+    cursorIso = addMinutesIso(cursorIso, sess.duration_minutes);
+  });
+
+  db.sessions = db.sessions.map((s) => {
+    if (s.event_id !== eventId || s.hall_id !== hallId) return s;
+    const upd = updatedById.get(s.id);
+    return upd
+      ? {
+          ...s,
+          estimated_start_time: upd.estimated_start_time,
+          order: upd.order,
+        }
+      : s;
+  });
+
+  saveDb(db);
+  return snapshot;
 }
 
 export function captureDbSnapshot(): MockDatabase {

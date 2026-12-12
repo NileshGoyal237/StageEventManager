@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { deleteDraftEvent, fetchDashboardEvents } from '@/api/client';
+import { deleteEvent, fetchDashboardEvents } from '@/api/client';
 import type { EventLifecycleStatus } from '@/api/types';
 import { useAuth } from '@/auth/AuthContext';
 import { OrganiserShell } from '@/components/layout/OrganiserShell';
@@ -21,6 +21,7 @@ const EVENT_STATUS_PILL: Record<EventLifecycleStatus, StatusPillVariant> = {
   PUBLISHED: 'published',
   LIVE: 'live',
   CLOSED: 'closed',
+  CANCELLED: 'cancelled',
 };
 
 export function DashboardPage() {
@@ -39,10 +40,12 @@ export function DashboardPage() {
 
   const handleConfirmDelete = async () => {
     if (!confirmDeleteId) return;
-    await deleteDraftEvent(confirmDeleteId);
+    await deleteEvent(confirmDeleteId);
     setConfirmDeleteId(null);
     await queryClient.invalidateQueries({ queryKey: ['dashboard-events'] });
-    showToast('Draft deleted');
+    await queryClient.invalidateQueries({ queryKey: ['event-detail', confirmDeleteId] });
+    await queryClient.invalidateQueries({ queryKey: ['event-status', confirmDeleteId] });
+    showToast('Event marked as cancelled');
   };
 
   return (
@@ -84,7 +87,11 @@ export function DashboardPage() {
               onAction={isManager ? () => navigate('/builder/new') : undefined}
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div
+              className={`grid grid-cols-1 gap-4 ${
+                events.length >= 3 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2'
+              }`}
+            >
               {events.map(({ event, halls_count, sessions_count, total_seats }) => (
                 <article
                   key={event.id}
@@ -126,7 +133,8 @@ export function DashboardPage() {
                               Continue draft
                             </Button>
                             <Button
-                              variant="ghost"
+                              variant="surface"
+                              className="h-9 min-h-touch px-3 text-caption"
                               onClick={() => setConfirmDeleteId(event.id)}
                             >
                               Delete
@@ -137,6 +145,7 @@ export function DashboardPage() {
                         <>
                           <Button
                             variant="surface"
+                            className="h-9 min-h-touch px-3.5 text-caption"
                             onClick={() =>
                               navigate(
                                 isManager
@@ -149,16 +158,25 @@ export function DashboardPage() {
                           </Button>
                           <Link
                             to={`/e/${event.id}/qr`}
-                            className="min-h-touch h-[44px] px-4 rounded-md border border-ink-25 bg-bg text-button text-ink inline-flex items-center hover:border-ink-45 hover:bg-sand-50 no-underline"
+                            className="min-h-touch h-9 px-3.5 rounded-md border border-ink-25 bg-bg text-caption font-medium text-ink inline-flex items-center hover:border-ink-45 hover:bg-sand-50 no-underline"
                           >
                             QR & Share
                           </Link>
                           <Link
                             to={`/e/${event.id}`}
-                            className="min-h-touch h-[44px] px-3 rounded-md text-button text-ink-60 hover:text-ink inline-flex items-center no-underline"
+                            className="min-h-touch h-9 px-2.5 rounded-md text-caption font-medium text-ink-60 hover:text-ink inline-flex items-center no-underline"
                           >
                             Public guide
                           </Link>
+                          {isManager && (
+                            <Button
+                              variant="surface"
+                              className="ml-auto h-9 min-h-touch px-3 text-caption"
+                              onClick={() => setConfirmDeleteId(event.id)}
+                            >
+                              Delete
+                            </Button>
+                          )}
                         </>
                       )}
                     </div>
@@ -172,10 +190,10 @@ export function DashboardPage() {
 
       <ConfirmDialog
         open={confirmDeleteId !== null}
-        eyebrow="DELETE DRAFT"
-        title="Delete this draft event?"
-        description="All halls and sessions in this draft will be removed."
-        confirmLabel="Delete draft"
+        eyebrow="DELETE EVENT"
+        title="Delete this event?"
+        description="This event will be marked as cancelled and hidden from all dashboards."
+        confirmLabel="Delete event"
         onConfirm={() => void handleConfirmDelete()}
         onCancel={() => setConfirmDeleteId(null)}
       />

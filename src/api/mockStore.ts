@@ -606,7 +606,9 @@ export function buildMeResponse(eventId: string, user: AuthUser): MeResponse {
 
 export function getDashboardSummaries(): DashboardEventSummary[] {
   const db = loadDb();
-  return db.events.map((event) => {
+  return db.events
+    .filter((event) => event.status !== 'CANCELLED')
+    .map((event) => {
     const halls = db.halls.filter((h) => h.event_id === event.id);
     const sessions = db.sessions.filter(
       (s) => s.event_id === event.id && !s.is_break,

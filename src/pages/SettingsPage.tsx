@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 import {
-  deleteDraftEvent,
+  deleteEvent,
   fetchEventDetail,
   updateEventLifecycle,
   updateEventMeta,
@@ -97,10 +97,12 @@ export function SettingsPage() {
       return;
     }
     if (confirmAction === 'delete') {
-      await deleteDraftEvent(eventId);
+      await deleteEvent(eventId);
       await queryClient.invalidateQueries({ queryKey: ['dashboard-events'] });
+      await queryClient.invalidateQueries({ queryKey: ['event-detail', eventId] });
+      await queryClient.invalidateQueries({ queryKey: ['event-status', eventId] });
       setConfirmAction(null);
-      showToast('Draft deleted');
+      showToast('Event marked as cancelled');
       navigate('/dashboard', { replace: true });
     }
   };
@@ -135,7 +137,9 @@ export function SettingsPage() {
                         ? 'published'
                         : data.event.status === 'CLOSED'
                           ? 'closed'
-                          : 'draft'
+                          : data.event.status === 'CANCELLED'
+                            ? 'cancelled'
+                            : 'draft'
                   }
                 />
               }
@@ -205,14 +209,18 @@ export function SettingsPage() {
                 <p className="text-body-medium text-ink">
                   {data.event.status === 'CLOSED'
                     ? 'Event is closed'
-                    : data.event.status === 'DRAFT'
-                      ? 'Draft event'
-                      : 'Active public event'}
+                    : data.event.status === 'CANCELLED'
+                      ? 'Event is cancelled'
+                      : data.event.status === 'DRAFT'
+                        ? 'Draft event'
+                        : 'Active public event'}
                 </p>
                 <p className="mt-1 text-caption text-ink-60">
                   {data.event.status === 'CLOSED'
                     ? 'Reopen to allow live stage updates again.'
-                    : 'Closing locks live controls and shows a read-only summary.'}
+                    : data.event.status === 'CANCELLED'
+                      ? 'This event is marked as cancelled and hidden from dashboards.'
+                      : 'Closing locks live controls; deleting marks the event as cancelled.'}
                 </p>
               </div>
 
@@ -230,7 +238,7 @@ export function SettingsPage() {
                   >
                     Reopen event
                   </Button>
-                ) : (
+                ) : data.event.status !== 'CANCELLED' ? (
                   <Button
                     variant="ghost"
                     className="border-ink bg-bg"
@@ -238,15 +246,15 @@ export function SettingsPage() {
                   >
                     Close event
                   </Button>
-                )}
+                ) : null}
 
-                {data.event.status === 'DRAFT' && (
+                {data.event.status !== 'CANCELLED' && (
                   <Button
                     variant="ghost"
                     className="border-ink bg-bg"
                     onClick={() => setConfirmAction('delete')}
                   >
-                    Delete draft
+                    Delete event
                   </Button>
                 )}
               </div>
@@ -257,18 +265,18 @@ export function SettingsPage() {
 
       <ConfirmDialog
         open={confirmAction !== null}
-        eyebrow={confirmAction === 'delete' ? 'DELETE DRAFT' : 'CLOSE EVENT'}
+        eyebrow={confirmAction === 'delete' ? 'DELETE EVENT' : 'CLOSE EVENT'}
         title={
           confirmAction === 'delete'
-            ? 'Delete this draft permanently?'
+            ? 'Delete this event?'
             : 'Close this event?'
         }
         description={
           confirmAction === 'delete'
-            ? 'All halls and sessions in this draft will be lost.'
+            ? 'This event will be marked as cancelled and hidden from all dashboards.'
             : 'The public page will display a concluded read-only summary.'
         }
-        confirmLabel={confirmAction === 'delete' ? 'Delete draft' : 'Close event'}
+        confirmLabel={confirmAction === 'delete' ? 'Delete event' : 'Close event'}
         onConfirm={() => void handleConfirm()}
         onCancel={() => setConfirmAction(null)}
       />

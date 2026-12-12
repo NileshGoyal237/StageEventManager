@@ -37,6 +37,7 @@ const EVENT_STATUS_PILL: Record<EventLifecycleStatus, StatusPillVariant> = {
   PUBLISHED: 'published',
   LIVE: 'live',
   CLOSED: 'closed',
+  CANCELLED: 'cancelled',
 };
 
 export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
