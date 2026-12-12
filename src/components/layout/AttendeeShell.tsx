@@ -33,7 +33,7 @@ export function AttendeeShell({
           onClick={() => setMenuOpen((o) => !o)}
           aria-expanded={menuOpen}
           aria-haspopup="menu"
-          className="min-h-touch inline-flex items-center gap-2 px-3 rounded-pill bg-sand border border-ink-15 text-caption font-medium text-ink"
+          className="min-h-touch inline-flex items-center gap-2 px-3 rounded-pill bg-sand border border-ink-25 text-caption font-medium text-ink"
         >
           <span className="max-w-[130px] truncate">{user.email.split('@')[0]}</span>
           <span className="type-eyebrow text-ink-45">{user.role}</span>

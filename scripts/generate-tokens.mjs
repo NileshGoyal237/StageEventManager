@@ -107,6 +107,10 @@ const fontSizeEntries = Object.entries(tokens.font.style)
   )
   .join('\n');
 
+const screenEntries = Object.entries(tokens.layout.breakpoints)
+  .map(([k, v]) => `      ${k}: '${v}',`)
+  .join('\n');
+
 const twConfig = `// AUTO-GENERATED FROM designtoken.json — DO NOT EDIT DIRECTLY
 import type { Config } from 'tailwindcss';
 
@@ -114,9 +118,7 @@ const config: Config = {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     screens: {
-      sm: '${tokens.layout.breakpoints.sm}',
-      md: '${tokens.layout.breakpoints.md}',
-      lg: '${tokens.layout.breakpoints.lg}',
+${screenEntries}
     },
     colors: {
       transparent: 'transparent',

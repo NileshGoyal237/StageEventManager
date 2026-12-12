@@ -101,7 +101,7 @@ export function QrSharePage() {
     doc.setTextColor(colors.ink);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.text('STAGESYNC · LIVE EVENT GUIDE', margin, margin + 4);
+    doc.text('SAMAAROH · LIVE EVENT GUIDE', margin, margin + 4);
 
     // Event title
     doc.setFontSize(format === 'a4' ? 28 : 22);
@@ -223,10 +223,10 @@ export function QrSharePage() {
                 rightSlot={<StatusPill variant={STATUS_PILL_MAP[data.event.status]} />}
               />
 
-              <div className="bg-sand rounded-lg p-6 md:p-8 border border-ink-15 flex flex-col items-center text-center gap-5">
+              <div className="bg-sand rounded-lg p-6 md:p-8 border border-ink-25 flex flex-col items-center text-center gap-5">
                 <div
                   ref={qrWrapperRef}
-                  className="p-4 rounded-lg bg-sand border border-ink-15"
+                  className="p-4 rounded-lg bg-sand border border-ink-25"
                 >
                   <QRCodeCanvas
                     key={data.event.qr_revision}
@@ -243,7 +243,7 @@ export function QrSharePage() {
                   <p className="text-caption text-ink-60">
                     Scan for live schedule, seats and alerts
                   </p>
-                  <div className="flex items-center gap-2 bg-bg rounded-md border border-ink-15 p-1.5 pl-3">
+                  <div className="flex items-center gap-2 bg-bg rounded-md border border-ink-25 p-1.5 pl-3">
                     <span className="text-caption text-ink truncate flex-1 text-left">
                       {publicUrl}
                     </span>
@@ -309,7 +309,7 @@ export function QrSharePage() {
                 title="Phone preview"
                 titleId="preview-heading"
               />
-              <div className="bg-sand rounded-lg p-4 border border-ink-15 flex justify-center">
+              <div className="bg-sand rounded-lg p-4 border border-ink-25 flex justify-center">
                 <div className="w-full max-w-[390px] rounded-lg border border-ink bg-bg overflow-hidden">
                   <div className="px-3 py-2 border-b border-ink-15 flex items-center justify-between">
                     <span className="type-eyebrow text-ink-45">PUBLIC PREVIEW</span>

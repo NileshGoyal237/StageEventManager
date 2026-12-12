@@ -58,9 +58,9 @@ export function StepReviewPublish({
   const allPass = checks.every((c) => c.pass);
 
   return (
-    <div className="flex flex-col gap-6 max-w-[720px]">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="bg-sand rounded-lg p-5 border border-ink-15">
+    <div className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-sand rounded-lg p-5 border border-ink-25">
           <p className="type-eyebrow text-ink-45">HALLS & SEATS</p>
           <p className="mt-1 text-numeric-lg text-ink tabular-nums">
             {halls.length} / {totalSeats}
@@ -68,7 +68,7 @@ export function StepReviewPublish({
           <p className="mt-1 text-caption text-ink-60">Halls and total capacity</p>
         </div>
 
-        <div className="bg-sand rounded-lg p-5 border border-ink-15">
+        <div className="bg-sand rounded-lg p-5 border border-ink-25">
           <p className="type-eyebrow text-ink-45">SESSIONS</p>
           <p className="mt-1 text-numeric-lg text-ink tabular-nums">
             {sessions.length}
@@ -76,42 +76,48 @@ export function StepReviewPublish({
           <p className="mt-1 text-caption text-ink-60">Scheduled programme items</p>
         </div>
 
-        <div className="bg-sand rounded-lg p-5 border border-ink-15">
+        <div className="bg-sand rounded-lg p-5 border border-ink-25">
           <p className="type-eyebrow text-ink-45">RUN WINDOW</p>
           <p className="mt-1 text-card-title text-ink tabular-nums">{timeRange}</p>
           <p className="mt-1 text-caption text-ink-60">{event.timezone}</p>
         </div>
       </div>
 
-      <section aria-label="Publish readiness checklist">
-        <p className="type-eyebrow text-ink-45 mb-3">READINESS CHECKLIST</p>
-        <div className="border-t border-ink-15">
-          {checks.map((item) => (
-            <div
-              key={item.label}
-              className="min-h-[52px] py-2 border-b border-ink-15 flex items-center justify-between gap-3"
-            >
-              <span className="text-body text-ink">{item.label}</span>
-              <StatusPill variant={item.pass ? 'pass' : 'fail'} />
-            </div>
-          ))}
-        </div>
-      </section>
+      <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-6 items-start">
+        <section aria-label="Publish readiness checklist">
+          <p className="type-eyebrow text-ink-45 mb-3">READINESS CHECKLIST</p>
+          <div className="rounded-lg border border-ink-25 bg-bg overflow-hidden">
+            {checks.map((item, idx) => (
+              <div
+                key={item.label}
+                className={`min-h-[52px] px-4 py-2.5 flex items-center justify-between gap-3 ${
+                  idx < checks.length - 1 ? 'border-b border-ink-15' : ''
+                }`}
+              >
+                <span className="text-body text-ink">{item.label}</span>
+                <StatusPill variant={item.pass ? 'pass' : 'fail'} />
+              </div>
+            ))}
+          </div>
+        </section>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-sand rounded-lg p-5 border border-ink-15">
-        <div>
-          <p className="text-body-medium text-ink">{event.name}</p>
-          <p className="text-caption text-ink-60">
-            {event.venue_name || 'Venue'} · {event.start_date}
-          </p>
+        <div className="flex flex-col gap-4 bg-sand rounded-lg p-5 border border-ink-25">
+          <div>
+            <p className="type-eyebrow text-ink-45">READY TO GO LIVE</p>
+            <p className="mt-1 text-card-title text-ink">{event.name}</p>
+            <p className="mt-0.5 text-caption text-ink-60">
+              {event.venue_name || 'Venue'} · {event.start_date}
+            </p>
+          </div>
+          <Button
+            variant="primary"
+            fullWidth
+            disabled={!allPass || publishing}
+            onClick={() => void onPublish()}
+          >
+            {publishing ? 'Publishing...' : 'Publish event'}
+          </Button>
         </div>
-        <Button
-          variant="primary"
-          disabled={!allPass || publishing}
-          onClick={() => void onPublish()}
-        >
-          {publishing ? 'Publishing...' : 'Publish event'}
-        </Button>
       </div>
     </div>
   );

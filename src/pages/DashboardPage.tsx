@@ -84,11 +84,11 @@ export function DashboardPage() {
               onAction={isManager ? () => navigate('/builder/new') : undefined}
             />
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {events.map(({ event, halls_count, sessions_count, total_seats }) => (
                 <article
                   key={event.id}
-                  className="bg-sand rounded-lg p-5 flex flex-col justify-between gap-4 border border-ink-15"
+                  className="bg-sand rounded-lg p-5 flex flex-col justify-between gap-4 border border-ink-25"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -149,7 +149,7 @@ export function DashboardPage() {
                           </Button>
                           <Link
                             to={`/e/${event.id}/qr`}
-                            className="min-h-touch h-[44px] px-4 rounded-md border border-ink-15 text-button text-ink inline-flex items-center hover:bg-sand-50 no-underline"
+                            className="min-h-touch h-[44px] px-4 rounded-md border border-ink-25 bg-bg text-button text-ink inline-flex items-center hover:border-ink-45 hover:bg-sand-50 no-underline"
                           >
                             QR & Share
                           </Link>

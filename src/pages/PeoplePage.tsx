@@ -91,11 +91,13 @@ export function PeoplePage() {
                 onChanged={refreshDetail}
               />
             ) : (
-              <div className="border-t border-ink-15 max-w-[680px]">
-                {data.teamMembers.map((m) => (
+              <div className="rounded-lg border border-ink-25 bg-bg overflow-hidden">
+                {data.teamMembers.map((m, idx) => (
                   <div
                     key={m.id}
-                    className="min-h-[52px] py-2 border-b border-ink-15 flex items-center justify-between gap-3"
+                    className={`min-h-[52px] px-4 py-2.5 flex items-center justify-between gap-3 ${
+                      idx < data.teamMembers.length - 1 ? 'border-b border-ink-15' : ''
+                    }`}
                   >
                     <span className="text-body-medium text-ink">{m.email}</span>
                     <StatusPill
@@ -130,11 +132,13 @@ export function PeoplePage() {
                 message="Add participant contacts inside sessions in the Event Builder or Manager Console."
               />
             ) : (
-              <div className="border-t border-ink-15 max-w-[760px]">
+              <div className="rounded-lg border border-ink-25 bg-bg overflow-hidden">
                 {participantRows.map((row, idx) => (
                   <div
                     key={`${row.contact}-${row.sessionTitle}-${idx}`}
-                    className="min-h-[56px] py-2.5 border-b border-ink-15 flex items-center justify-between gap-3"
+                    className={`min-h-[56px] px-4 py-2.5 flex items-center justify-between gap-3 ${
+                      idx < participantRows.length - 1 ? 'border-b border-ink-15' : ''
+                    }`}
                   >
                     <div className="min-w-0">
                       <p className="text-body-medium text-ink truncate">

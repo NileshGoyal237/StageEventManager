@@ -19,7 +19,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           id={inputId}
-          className={`min-h-touch h-[44px] px-[14px] rounded-md bg-bg border border-ink-15 text-body text-ink placeholder:text-ink-45 focus:outline-none focus:border-ink transition-colors duration-fast ease-editorial ${className}`}
+          className={`min-h-touch h-[44px] px-[14px] rounded-md bg-bg border border-ink-25 text-body text-ink placeholder:text-ink-45 focus:outline-none focus:border-ink transition-colors duration-fast ease-editorial ${className}`}
           {...props}
         />
         {error && <p className="text-caption text-ink">{error}</p>}

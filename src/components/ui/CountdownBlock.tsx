@@ -15,7 +15,7 @@ export function CountdownBlock({
     return (
       <section
         aria-live="polite"
-        className="bg-ink text-on-ink rounded-lg p-8 flex flex-col gap-2"
+        className="bg-ink text-on-ink rounded-lg border border-ink p-8 flex flex-col gap-2"
       >
         <div className="flex items-center gap-2">
           <span
@@ -40,10 +40,10 @@ export function CountdownBlock({
   return (
     <section
       aria-live="polite"
-      className="bg-sand rounded-lg p-6 md:p-8"
+      className="bg-sand rounded-lg border border-ink-25 p-6 md:p-8"
     >
       <p className="type-eyebrow text-ink-45 mb-4">{eyebrow}</p>
-      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-ink-15">
+      <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-ink-25">
         {units.map((unit) => (
           <div
             key={unit.label}

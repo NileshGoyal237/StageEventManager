@@ -8,6 +8,7 @@ const config: Config = {
       sm: '640px',
       md: '768px',
       lg: '1024px',
+      xl: '1280px',
     },
     colors: {
       transparent: 'transparent',
@@ -19,6 +20,7 @@ const config: Config = {
         'on-sand': 'var(--color-on-sand)',
         'ink-60': 'var(--color-ink-60)',
         'ink-45': 'var(--color-ink-45)',
+        'ink-25': 'var(--color-ink-25)',
         'ink-15': 'var(--color-ink-15)',
         'on-ink-60': 'var(--color-on-ink-60)',
         'on-ink-20': 'var(--color-on-ink-20)',

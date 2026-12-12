@@ -93,7 +93,7 @@ export function AnnouncementsPanel({
     <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-8 items-start">
       <form
         onSubmit={handleSend}
-        className="bg-sand rounded-lg p-5 border border-ink-15 flex flex-col gap-4"
+        className="bg-sand rounded-lg p-5 border border-ink-25 flex flex-col gap-4"
       >
         <div className="flex items-center justify-between gap-2">
           <p className="type-eyebrow text-ink-45">PUBLISH NOTICE</p>
@@ -178,11 +178,13 @@ export function AnnouncementsPanel({
             message="Published announcements appear on the public event bar and attendee feeds."
           />
         ) : (
-          <div className="flex flex-col border-t border-ink-15">
-            {announcements.map((a) => (
+          <div className="flex flex-col rounded-lg border border-ink-25 bg-bg overflow-hidden">
+            {announcements.map((a, idx) => (
               <div
                 key={a.id}
-                className="py-3 border-b border-ink-15 flex items-start justify-between gap-3"
+                className={`p-4 flex items-start justify-between gap-3 ${
+                  idx < announcements.length - 1 ? 'border-b border-ink-15' : ''
+                }`}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">

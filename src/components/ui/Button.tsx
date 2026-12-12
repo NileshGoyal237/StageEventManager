@@ -9,9 +9,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: 'bg-ink text-on-ink border border-ink hover:opacity-90',
-  secondary: 'bg-sand text-ink border border-transparent hover:border-ink-15',
-  surface: 'bg-bg text-ink border border-ink-15 hover:bg-sand-50',
-  ghost: 'bg-transparent text-ink border border-ink-15 hover:bg-sand-50',
+  secondary: 'bg-sand text-ink border border-ink-25 hover:border-ink-45',
+  surface: 'bg-bg text-ink border border-ink-25 hover:border-ink-45 hover:bg-sand-50',
+  ghost: 'bg-transparent text-ink border border-ink-25 hover:border-ink-45 hover:bg-sand-50',
 };
 
 export function Button({

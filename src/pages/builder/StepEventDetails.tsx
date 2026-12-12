@@ -88,100 +88,106 @@ export function StepEventDetails({
     <form
       id="builder-step-1-form"
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-5 max-w-[640px]"
+      className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-6 items-start"
       noValidate
     >
-      <Input
-        label="EVENT TITLE"
-        placeholder="e.g. Annual Cultural Fest 2026"
-        error={errors.name?.message}
-        {...register('name')}
-      />
-
-      <Textarea
-        label="SHORT DESCRIPTION"
-        placeholder="One or two calm sentences describing the programme."
-        error={errors.description?.message}
-        {...register('description')}
-      />
-
-      <Input
-        label="VENUE NAME"
-        placeholder="e.g. Central Arts Campus"
-        error={errors.venue_name?.message}
-        {...register('venue_name')}
-      />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="rounded-lg border border-ink-25 bg-bg p-5 md:p-6 flex flex-col gap-5">
         <Input
-          label="START DATE"
-          type="date"
-          error={errors.start_date?.message}
-          {...register('start_date')}
+          label="EVENT TITLE"
+          placeholder="e.g. Annual Cultural Fest 2026"
+          error={errors.name?.message}
+          {...register('name')}
         />
+
+        <Textarea
+          label="SHORT DESCRIPTION"
+          placeholder="One or two calm sentences describing the programme."
+          error={errors.description?.message}
+          {...register('description')}
+        />
+
         <Input
-          label="END DATE"
-          type="date"
-          error={errors.end_date?.message}
-          {...register('end_date')}
+          label="VENUE NAME"
+          placeholder="e.g. Central Arts Campus"
+          error={errors.venue_name?.message}
+          {...register('venue_name')}
         />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <Input
+            label="START DATE"
+            type="date"
+            error={errors.start_date?.message}
+            {...register('start_date')}
+          />
+          <Input
+            label="END DATE"
+            type="date"
+            error={errors.end_date?.message}
+            {...register('end_date')}
+          />
+        </div>
+
+        <Select
+          label="TIMEZONE"
+          error={errors.timezone?.message}
+          {...register('timezone')}
+        >
+          {TIMEZONES.map((tz) => (
+            <option key={tz} value={tz}>
+              {tz}
+            </option>
+          ))}
+        </Select>
       </div>
 
-      <Select
-        label="TIMEZONE"
-        error={errors.timezone?.message}
-        {...register('timezone')}
-      >
-        {TIMEZONES.map((tz) => (
-          <option key={tz} value={tz}>
-            {tz}
-          </option>
-        ))}
-      </Select>
-
-      <div className="bg-sand rounded-lg p-4 border border-ink-15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          {event.logo_data_url ? (
-            <img
-              src={event.logo_data_url}
-              alt="Event mark preview"
-              className="w-11 h-11 rounded-md object-cover border border-ink-15 bg-bg"
-            />
-          ) : (
-            <div className="w-11 h-11 rounded-md border border-ink-15 bg-bg flex items-center justify-center type-eyebrow text-ink-45">
-              LOGO
+      <div className="flex flex-col gap-4">
+        <div className="bg-sand rounded-lg p-5 border border-ink-25 flex flex-col gap-4">
+          <p className="type-eyebrow text-ink-45">EVENT BRANDING</p>
+          <div className="flex items-center gap-3">
+            {event.logo_data_url ? (
+              <img
+                src={event.logo_data_url}
+                alt="Event mark preview"
+                className="w-12 h-12 rounded-md object-cover border border-ink-25 bg-bg"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-md border border-ink-25 bg-bg flex items-center justify-center type-eyebrow text-ink-45">
+                LOGO
+              </div>
+            )}
+            <div>
+              <p className="text-body-medium text-ink">Optional event mark</p>
+              <p className="text-caption text-ink-60">Local preview only</p>
             </div>
-          )}
-          <div>
-            <p className="text-body-medium text-ink">Optional event mark</p>
-            <p className="text-caption text-ink-60">Local preview only</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="min-h-touch h-[44px] px-4 rounded-md border border-ink-25 bg-bg text-button text-ink inline-flex items-center cursor-pointer hover:border-ink-45 hover:bg-sand-50">
+              <span>Upload image</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleLogoUpload}
+                className="sr-only"
+              />
+            </label>
+            {event.logo_data_url && (
+              <Button
+                variant="ghost"
+                className="bg-bg"
+                onClick={() => void onSave({ logo_data_url: undefined })}
+              >
+                Remove
+              </Button>
+            )}
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <label className="min-h-touch h-[44px] px-4 rounded-md border border-ink-15 bg-bg text-button text-ink inline-flex items-center cursor-pointer hover:bg-sand-50">
-            <span>Upload image</span>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleLogoUpload}
-              className="sr-only"
-            />
-          </label>
-          {event.logo_data_url && (
-            <Button
-              variant="ghost"
-              onClick={() => void onSave({ logo_data_url: undefined })}
-            >
-              Remove
-            </Button>
-          )}
-        </div>
-      </div>
 
-      <div className="hidden md:flex justify-end pt-2">
-        <Button type="submit" variant="primary" disabled={isSubmitting}>
-          Save & continue
-        </Button>
+        <div className="hidden md:flex justify-end pt-2">
+          <Button type="submit" variant="primary" fullWidth disabled={isSubmitting}>
+            Save & continue
+          </Button>
+        </div>
       </div>
     </form>
   );

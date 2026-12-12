@@ -24,7 +24,7 @@ export function HallCard({ hall }: HallCardProps) {
 
   return (
     <article
-      className={`bg-sand rounded-lg p-5 flex flex-col gap-3 ${
+      className={`bg-sand rounded-lg border border-ink-25 p-5 flex flex-col gap-3 ${
         hall.is_closed ? 'opacity-60' : ''
       }`}
     >

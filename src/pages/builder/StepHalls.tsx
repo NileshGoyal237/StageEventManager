@@ -169,7 +169,11 @@ export function StepHalls({ eventId, halls, onChanged }: StepHallsProps) {
           onAction={openAddDrawer}
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div
+          className={`grid grid-cols-1 gap-4 ${
+            halls.length >= 3 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2'
+          }`}
+        >
           {halls.map((hall) => (
             <div key={hall.id} className="flex flex-col gap-2">
               <HallCard hall={toPreviewHallStatus(hall)} />

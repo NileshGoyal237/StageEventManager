@@ -20,7 +20,7 @@ export function Sidebar({ title, subtitle, items, footerSlot }: SidebarProps) {
       {/* Desktop 240px left sidebar */}
       <aside
         aria-label="Console navigation"
-        className="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:bg-bg md:border-r md:border-ink-15 md:min-h-screen md:p-5"
+        className="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:bg-bg md:border-r md:border-ink-25 md:min-h-screen md:p-5"
       >
         <div className="pb-5 border-b border-ink-15">
           <p className="text-body-medium font-semibold text-ink">{title}</p>

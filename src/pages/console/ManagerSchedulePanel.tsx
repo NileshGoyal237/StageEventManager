@@ -90,10 +90,10 @@ function SortableManageRow({
     <div
       ref={setNodeRef}
       style={style}
-      className={`py-3 px-3 rounded-md border flex flex-col gap-3 ${
+      className={`py-3 px-3.5 rounded-md border flex flex-col gap-3 ${
         session.status === 'LIVE'
-          ? 'bg-sand border-ink-15'
-          : 'bg-bg border-ink-15'
+          ? 'bg-sand border-ink-25'
+          : 'bg-bg border-ink-25'
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -142,7 +142,7 @@ function SortableManageRow({
               void onInlineUpdate(session, { start_time: e.target.value });
             }
           }}
-          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-15 text-caption text-ink tabular-nums"
+          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-25 text-caption text-ink tabular-nums"
         />
 
         <input
@@ -157,14 +157,14 @@ function SortableManageRow({
               void onInlineUpdate(session, { duration_minutes: val });
             }
           }}
-          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-15 text-caption text-ink tabular-nums"
+          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-25 text-caption text-ink tabular-nums"
         />
 
         <select
           aria-label={`${session.title} hall`}
           value={session.hall_id}
           onChange={(e) => void onInlineUpdate(session, { hall_id: e.target.value })}
-          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-15 text-caption text-ink"
+          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-25 text-caption text-ink"
         >
           {halls.map((h) => (
             <option key={h.id} value={h.id}>
@@ -181,7 +181,7 @@ function SortableManageRow({
               status: e.target.value as SessionStatus,
             })
           }
-          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-15 text-caption text-ink"
+          className="h-[44px] px-2.5 rounded-md bg-bg border border-ink-25 text-caption text-ink"
         >
           <option value="UPCOMING">Upcoming</option>
           <option value="LIVE">Live</option>

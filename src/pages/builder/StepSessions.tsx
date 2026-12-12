@@ -129,7 +129,7 @@ function SortableSessionCard({
       ref={setNodeRef}
       style={style}
       className={`bg-sand rounded-lg p-4 border flex flex-col gap-2 ${
-        hasOverlap ? 'border-ink' : 'border-ink-15'
+        hasOverlap ? 'border-ink' : 'border-ink-25'
       } ${isDragging ? 'opacity-60' : ''}`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -209,7 +209,7 @@ function HallLaneDroppable({
     <div
       ref={setNodeRef}
       className={`rounded-lg p-4 border flex flex-col gap-3 min-h-[160px] ${
-        isOver ? 'border-ink bg-sand-50' : 'border-ink-15 bg-bg'
+        isOver ? 'border-ink bg-sand-50' : 'border-ink-25 bg-bg'
       }`}
     >
       <div className="flex items-center justify-between gap-2 pb-2 border-b border-ink-15">
@@ -486,7 +486,11 @@ export function StepSessions({
               </div>
             </SortableContext>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div
+              className={`grid grid-cols-1 gap-4 ${
+                halls.length >= 3 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2'
+              }`}
+            >
               {halls.map((hall) => {
                 const laneSessions = sessions
                   .filter((s) => s.hall_id === hall.id)
@@ -572,12 +576,12 @@ export function StepSessions({
           <div>
             <Input
               label="CATEGORY"
-              list="stagesync-category-suggestions"
+              list="samaaroh-category-suggestions"
               placeholder="Music, Dance, Keynote..."
               error={errors.category?.message}
               {...register('category')}
             />
-            <datalist id="stagesync-category-suggestions">
+            <datalist id="samaaroh-category-suggestions">
               {CATEGORY_SUGGESTIONS.map((c) => (
                 <option key={c} value={c} />
               ))}

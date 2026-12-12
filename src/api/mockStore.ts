@@ -18,7 +18,7 @@ import type {
   UserRole,
 } from './types';
 
-const STORAGE_KEY = 'stagesync_mock_db_v2';
+const STORAGE_KEY = 'samaaroh_mock_db_v1';
 const EVENT_DATE = '2026-12-11';
 const BASE_NOW_ISO = `${EVENT_DATE}T14:25:00+05:30`;
 
@@ -52,7 +52,7 @@ function createInitialDb(): MockDatabase {
         end_date: EVENT_DATE,
         timezone: 'Asia/Kolkata',
         status: 'LIVE',
-        owner_email: 'organiser@stagesync.app',
+        owner_email: 'organiser@samaaroh.app',
         qr_revision: 1,
         created_at: `${EVENT_DATE}T09:00:00+05:30`,
       },
@@ -66,7 +66,7 @@ function createInitialDb(): MockDatabase {
         end_date: '2026-12-18',
         timezone: 'Asia/Kolkata',
         status: 'DRAFT',
-        owner_email: 'organiser@stagesync.app',
+        owner_email: 'organiser@samaaroh.app',
         qr_revision: 1,
         created_at: `${EVENT_DATE}T10:30:00+05:30`,
       },
@@ -123,7 +123,7 @@ function createInitialDb(): MockDatabase {
         description: 'Welcome address and lighting of the stage.',
         status: 'DONE',
         order: 1,
-        participants: [{ contact: 'performer@stagesync.app', status: 'joined' }],
+        participants: [{ contact: 'performer@samaaroh.app', status: 'joined' }],
         subscriber_count: 140,
       },
       {
@@ -139,7 +139,7 @@ function createInitialDb(): MockDatabase {
         description: 'Contemporary and classical ensemble finals.',
         status: 'LIVE',
         order: 2,
-        participants: [{ contact: 'performer@stagesync.app', status: 'joined' }],
+        participants: [{ contact: 'performer@samaaroh.app', status: 'joined' }],
         subscriber_count: 182,
       },
       {
@@ -155,7 +155,7 @@ function createInitialDb(): MockDatabase {
         description: 'Quartet improvisation and standard arrangements.',
         status: 'LIVE',
         order: 1,
-        participants: [{ contact: 'jazz@stagesync.app', status: 'invited' }],
+        participants: [{ contact: 'jazz@samaaroh.app', status: 'invited' }],
         subscriber_count: 68,
       },
       {
@@ -171,7 +171,7 @@ function createInitialDb(): MockDatabase {
         description: 'Solo vocalists and unplugged sets.',
         status: 'UPCOMING',
         order: 3,
-        participants: [{ contact: 'performer@stagesync.app', status: 'joined' }],
+        participants: [{ contact: 'performer@samaaroh.app', status: 'joined' }],
         subscriber_count: 115,
       },
       {
@@ -203,7 +203,7 @@ function createInitialDb(): MockDatabase {
         description: 'Headlining campus rock and indie bands.',
         status: 'UPCOMING',
         order: 4,
-        participants: [{ contact: 'performer@stagesync.app', status: 'joined' }],
+        participants: [{ contact: 'performer@samaaroh.app', status: 'joined' }],
         subscriber_count: 194,
       },
       {
@@ -267,7 +267,7 @@ function createInitialDb(): MockDatabase {
       {
         id: 'tm-1',
         event_id: 'annual-cultural-fest-2026',
-        email: 'organiser@stagesync.app',
+        email: 'organiser@samaaroh.app',
         role: 'MANAGER',
         is_owner: true,
         invite_status: 'accepted',
@@ -276,7 +276,7 @@ function createInitialDb(): MockDatabase {
       {
         id: 'tm-2',
         event_id: 'annual-cultural-fest-2026',
-        email: 'team@stagesync.app',
+        email: 'team@samaaroh.app',
         role: 'TEAM',
         is_owner: false,
         invite_status: 'accepted',
@@ -285,7 +285,7 @@ function createInitialDb(): MockDatabase {
       {
         id: 'tm-3',
         event_id: 'winter-design-summit',
-        email: 'organiser@stagesync.app',
+        email: 'organiser@samaaroh.app',
         role: 'MANAGER',
         is_owner: true,
         invite_status: 'accepted',
@@ -295,7 +295,7 @@ function createInitialDb(): MockDatabase {
     subscriptions: [
       {
         event_id: 'annual-cultural-fest-2026',
-        user_email: 'alex@stagesync.app',
+        user_email: 'alex@samaaroh.app',
         role: 'AUDIENCE',
         mode: 'MULTIPLE',
         session_ids: ['sess-2', 'sess-4', 'sess-6'],
@@ -303,7 +303,7 @@ function createInitialDb(): MockDatabase {
       },
       {
         event_id: 'annual-cultural-fest-2026',
-        user_email: 'performer@stagesync.app',
+        user_email: 'performer@samaaroh.app',
         role: 'PARTICIPANT',
         mode: 'MULTIPLE',
         session_ids: ['sess-4', 'sess-6'],

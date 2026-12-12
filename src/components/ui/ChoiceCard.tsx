@@ -21,7 +21,7 @@ export function ChoiceCard({
       type={type}
       aria-pressed={selected}
       className={`w-full text-left bg-sand rounded-lg p-5 border transition-colors duration-fast ease-editorial flex items-start justify-between gap-4 ${
-        selected ? 'border-ink' : 'border-transparent hover:border-ink-15'
+        selected ? 'border-ink' : 'border-ink-25 hover:border-ink-45'
       } ${className}`}
       {...props}
     >

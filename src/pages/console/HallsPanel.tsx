@@ -117,11 +117,15 @@ export function HallsPanel({
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div
+        className={`grid grid-cols-1 gap-4 ${
+          halls.length >= 3 ? 'md:grid-cols-2 xl:grid-cols-3' : 'md:grid-cols-2'
+        }`}
+      >
         {halls.map((hall) => (
           <div
             key={hall.id}
-            className="bg-bg border border-ink-15 rounded-lg p-4 flex flex-col gap-4"
+            className="bg-bg border border-ink-25 rounded-lg p-4 flex flex-col gap-4"
           >
             <HallCard hall={hall} />
 

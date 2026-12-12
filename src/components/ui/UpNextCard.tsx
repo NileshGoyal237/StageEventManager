@@ -17,7 +17,7 @@ export function UpNextCard({
   return (
     <section
       aria-label="Up next"
-      className="bg-sand rounded-lg px-5 py-4 flex items-center justify-between gap-4"
+      className="bg-sand rounded-lg border border-ink-25 px-5 py-4 flex items-center justify-between gap-4"
     >
       <div className="min-w-0">
         <p className="type-eyebrow text-ink-45">UP NEXT</p>

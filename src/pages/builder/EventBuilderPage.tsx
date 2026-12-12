@@ -45,7 +45,7 @@ export function EventBuilderPage() {
   useEffect(() => {
     if (eventId) return;
     let active = true;
-    void createDraftEvent(user?.email ?? 'organiser@stagesync.app').then(
+    void createDraftEvent(user?.email ?? 'organiser@samaaroh.app').then(
       (created) => {
         if (!active) return;
         void queryClient.invalidateQueries({ queryKey: ['dashboard-events'] });
@@ -144,7 +144,7 @@ export function EventBuilderPage() {
                   className={`min-h-touch h-9 px-3 rounded-pill text-caption font-medium border transition-colors duration-fast ${
                     step === s.num
                       ? 'bg-ink text-on-ink border-ink'
-                      : 'bg-sand text-ink border-ink-15 hover:border-ink'
+                      : 'bg-sand text-ink border-ink-25 hover:border-ink'
                   }`}
                 >
                   {s.num}. {s.eyebrow}

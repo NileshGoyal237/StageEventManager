@@ -18,7 +18,7 @@ export function LiveCard({
     startedMinutesAgo <= 0 ? 'Just started' : `Started ${startedMinutesAgo} min ago`;
 
   return (
-    <article className="bg-ink text-on-ink rounded-lg p-5 flex flex-col justify-between min-h-[156px] md:min-h-[168px]">
+    <article className="bg-ink text-on-ink rounded-lg border border-ink p-5 flex flex-col justify-between min-h-[156px] md:min-h-[172px]">
       <div>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
