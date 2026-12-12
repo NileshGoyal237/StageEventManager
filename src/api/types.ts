@@ -1,6 +1,6 @@
 export type UserRole = 'AUDIENCE' | 'PARTICIPANT' | 'TEAM' | 'MANAGER';
 
-export type EventLifecycleStatus = 'DRAFT' | 'PUBLISHED' | 'LIVE' | 'CLOSED';
+export type EventLifecycleStatus = 'DRAFT' | 'PUBLISHED' | 'LIVE' | 'CLOSED' | 'CANCELLED';
 
 export type SessionStatus = 'DONE' | 'LIVE' | 'UPCOMING' | 'CANCELLED';
 

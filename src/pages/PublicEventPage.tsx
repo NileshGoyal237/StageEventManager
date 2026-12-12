@@ -150,6 +150,19 @@ export function PublicEventPage() {
     );
   }
 
+  if (data.event.status === 'CANCELLED') {
+    return (
+      <AttendeeShell eventId={eventId} eventName={data.event.name}>
+        <main className="max-w-container mx-auto px-5 md:px-10 py-12">
+          <EmptyState
+            eyebrow="EVENT CANCELLED"
+            message="This event has been cancelled by the organisers."
+          />
+        </main>
+      </AttendeeShell>
+    );
+  }
+
   const isClosed = data.event.status === 'CLOSED';
   const isPublishedNotLive = data.event.status === 'PUBLISHED';
   const showPersonalInvite = !freezeClock && !isClosed && !user;

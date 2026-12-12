@@ -27,6 +27,7 @@ const STATUS_PILL_MAP: Record<EventLifecycleStatus, StatusPillVariant> = {
   PUBLISHED: 'published',
   LIVE: 'live',
   CLOSED: 'closed',
+  CANCELLED: 'cancelled',
 };
 
 export function QrSharePage() {
