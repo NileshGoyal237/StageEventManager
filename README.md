@@ -1,6 +1,6 @@
-# StageSync — Live Event Schedule & Crowd-Management Frontend
+# Samaaroh — Live Event Schedule & Crowd-Management Frontend
 
-StageSync is a mobile-first live event guide and organiser operations console built with React, TypeScript, Vite, Tailwind CSS, and TanStack Query.
+Samaaroh is a mobile-first live event guide and organiser operations console built with React, TypeScript, Vite, Tailwind CSS, and TanStack Query.
 
 ## Getting Started
 
@@ -31,10 +31,10 @@ Configured in `.env` (see `.env.example`):
 On `/login`, any 6-digit OTP code works in mock mode. You can also click any demo account chip or append `?dev=1` to any URL to open the Dev Controls panel (switch roles between `PUBLIC`, `AUDIENCE`, `PARTICIPANT`, `TEAM`, `MANAGER`, fast-forward the event clock, toggle Tea Break mode, or reset the mock database).
 
 Seeded accounts:
-- `organiser@stagesync.app` (`MANAGER`) — Full access to Dashboard, Event Builder, Manager Console, QR & Share, People, and Settings
-- `team@stagesync.app` (`TEAM`) — Organising Team console (seat steppers, gate toggles, announcements, people, QR)
-- `performer@stagesync.app` (`PARTICIPANT`) — Attendee with participant eligibility & participant dispatch notices
-- `alex@stagesync.app` (`AUDIENCE`) — Attendee with a saved multi-session schedule
+- `organiser@samaaroh.app` (`MANAGER`) — Full access to Dashboard, Event Builder, Manager Console, QR & Share, People, and Settings
+- `team@samaaroh.app` (`TEAM`) — Organising Team console (seat steppers, gate toggles, announcements, people, QR)
+- `performer@samaaroh.app` (`PARTICIPANT`) — Attendee with participant eligibility & participant dispatch notices
+- `alex@samaaroh.app` (`AUDIENCE`) — Attendee with a saved multi-session schedule
 
 ## Routes
 

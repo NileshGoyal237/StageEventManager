@@ -24,10 +24,10 @@ export function DevPanel() {
   const isDevVisible =
     searchParams.get('dev') === '1' ||
     (typeof window !== 'undefined' &&
-      window.sessionStorage.getItem('stagesync_dev') === '1');
+      window.sessionStorage.getItem('samaaroh_dev') === '1');
 
   if (searchParams.get('dev') === '1' && typeof window !== 'undefined') {
-    window.sessionStorage.setItem('stagesync_dev', '1');
+    window.sessionStorage.setItem('samaaroh_dev', '1');
   }
 
   const { user, switchRoleDev } = useAuth();

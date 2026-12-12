@@ -7,7 +7,7 @@ import {
 } from 'react';
 import type { AuthUser, UserRole } from '@/api/types';
 
-const AUTH_STORAGE_KEY = 'stagesync_auth_user_v1';
+const AUTH_STORAGE_KEY = 'samaaroh_auth_user_v1';
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -38,10 +38,17 @@ function resolveRoleFromEmail(
 ): UserRole {
   const normalized = email.trim().toLowerCase();
   if (accountType === 'organiser') {
-    if (normalized === 'team@stagesync.app') return 'TEAM';
+    if (normalized === 'team@samaaroh.app' || normalized === 'team@stagesync.app') {
+      return 'TEAM';
+    }
     return 'MANAGER';
   }
-  if (normalized === 'performer@stagesync.app') return 'PARTICIPANT';
+  if (
+    normalized === 'performer@samaaroh.app' ||
+    normalized === 'performer@stagesync.app'
+  ) {
+    return 'PARTICIPANT';
+  }
   return 'AUDIENCE';
 }
 
@@ -94,10 +101,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       const emailByRole: Record<UserRole, string> = {
-        MANAGER: 'organiser@stagesync.app',
-        TEAM: 'team@stagesync.app',
-        PARTICIPANT: 'performer@stagesync.app',
-        AUDIENCE: 'alex@stagesync.app',
+        MANAGER: 'organiser@samaaroh.app',
+        TEAM: 'team@samaaroh.app',
+        PARTICIPANT: 'performer@samaaroh.app',
+        AUDIENCE: 'alex@samaaroh.app',
       };
       persistUser({
         id: `usr-dev-${role.toLowerCase()}`,

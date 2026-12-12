@@ -48,7 +48,7 @@ export function SeatStepper({
             }
           }}
           aria-label="Occupied seats"
-          className="h-[44px] w-20 px-3 rounded-md bg-bg border border-ink-15 text-center text-body-medium text-ink tabular-nums focus:outline-none focus:border-ink"
+          className="h-[44px] w-20 px-3 rounded-md bg-bg border border-ink-25 text-center text-body-medium text-ink tabular-nums focus:outline-none focus:border-ink"
         />
 
         {DELTAS.slice(3).map((d) => (
@@ -74,7 +74,7 @@ export function SeatStepper({
           onClick={() => onToggleClosed(!isClosed)}
           className={`min-h-touch px-3 py-1.5 rounded-pill inline-flex items-center gap-2 border transition-colors duration-fast ease-editorial ${
             isClosed
-              ? 'bg-transparent border-ink-15 text-ink-60'
+              ? 'bg-transparent border-ink-25 text-ink-60'
               : 'bg-ink border-ink text-on-ink'
           }`}
         >

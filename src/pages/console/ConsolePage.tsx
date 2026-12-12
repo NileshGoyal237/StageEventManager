@@ -137,7 +137,7 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
     }
 
     return (
-      <article className="bg-sand rounded-lg p-5 flex flex-col justify-between min-h-[156px]">
+      <article className="bg-sand rounded-lg border border-ink-25 p-5 flex flex-col justify-between min-h-[156px]">
         <div className="flex items-center justify-between">
           <span className="type-eyebrow text-ink-45">STANDBY</span>
           <span className="type-eyebrow text-ink-45">{hall.code}</span>
@@ -180,7 +180,7 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
       ) : (
         <div className="flex flex-col gap-6">
           {/* Top bar: status pill + event clock + Go live */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-ink-15">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-ink-25">
             <div className="flex flex-wrap items-center gap-3">
               <StatusPill variant={EVENT_STATUS_PILL[data.event.status]} />
               <span className="type-eyebrow text-ink-45 tabular-nums">
@@ -248,7 +248,11 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
                 titleId="console-live-heading"
               />
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div
+                className={`grid grid-cols-1 gap-6 ${
+                  data.halls.length >= 3 ? 'lg:grid-cols-2 xl:grid-cols-3' : 'lg:grid-cols-2'
+                }`}
+              >
                 {data.halls.map((hall) => {
                   const upcomingInHall = data.sessions.filter(
                     (s) =>
@@ -263,7 +267,7 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
                   return (
                     <div
                       key={hall.id}
-                      className="bg-bg border border-ink-15 rounded-lg p-4 flex flex-col gap-4"
+                      className="bg-bg border border-ink-25 rounded-lg p-4 flex flex-col gap-4"
                     >
                       {renderLiveStageCard(hall)}
 
@@ -351,7 +355,7 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
                                   [hall.id]: e.target.value,
                                 }))
                               }
-                              className="w-16 h-9 min-h-touch px-2 rounded-md bg-bg border border-ink-15 text-caption text-ink tabular-nums"
+                              className="w-16 h-9 min-h-touch px-2 rounded-md bg-bg border border-ink-25 text-caption text-ink tabular-nums"
                             />
                             <Button
                               variant="ghost"
@@ -385,7 +389,7 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
                                     [hall.id]: e.target.value,
                                   }))
                                 }
-                                className="flex-1 min-w-0 min-h-touch h-[40px] px-3 rounded-md bg-bg border border-ink-15 text-caption text-ink"
+                                className="flex-1 min-w-0 min-h-touch h-[40px] px-3 rounded-md bg-bg border border-ink-25 text-caption text-ink"
                               >
                                 {upcomingInHall.map((s) => (
                                   <option key={s.id} value={s.id}>
@@ -487,10 +491,10 @@ export function ConsolePage({ mode }: { mode: 'manage' | 'team' }) {
                   onChanged={refreshAll}
                 />
               ) : (
-                <div className="flex flex-col gap-6">
+                <div className="grid grid-cols-1 xl:grid-cols-[1.5fr_1fr] gap-6 items-start">
                   <ScheduleTable sessions={data.sessions} />
 
-                  <div className="bg-sand rounded-lg p-5 border border-ink-15">
+                  <div className="bg-sand rounded-lg p-5 border border-ink-25">
                     <p className="type-eyebrow text-ink-45 mb-3">
                       SUBSCRIBER COUNTS PER SESSION
                     </p>

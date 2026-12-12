@@ -8,6 +8,7 @@
   --color-on-sand: #170F10;
   --color-ink-60: rgba(23,15,16,0.60);
   --color-ink-45: rgba(23,15,16,0.45);
+  --color-ink-25: rgba(23,15,16,0.25);
   --color-ink-15: rgba(23,15,16,0.15);
   --color-on-ink-60: rgba(224,224,224,0.60);
   --color-on-ink-20: rgba(224,224,224,0.20);
@@ -91,6 +92,7 @@
 
   /* Borders */
   --border-hairline: 1px solid rgba(23,15,16,0.15);
+  --border-defined: 1px solid rgba(23,15,16,0.25);
   --border-strong: 1px solid #170F10;
 
   /* Shadows */
@@ -101,7 +103,7 @@
   --layout-mobile-px: 20px;
   --layout-mobile-section-gap: 32px;
   --layout-mobile-card-gap: 12px;
-  --layout-desktop-max-width: 1100px;
+  --layout-desktop-max-width: 1360px;
   --layout-desktop-px: 40px;
   --layout-desktop-section-gap: 48px;
   --layout-desktop-card-gap: 16px;

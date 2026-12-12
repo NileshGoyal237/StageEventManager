@@ -32,10 +32,10 @@ export function AnnouncementBar({
     <div
       role="status"
       aria-live="polite"
-      className="inline-flex items-center max-w-full h-8 px-3 rounded-pill bg-sand border border-ink-15"
+      className="inline-flex items-center max-w-full h-8 px-3 rounded-pill bg-sand border border-ink-25"
     >
       <span className="type-eyebrow text-ink-45 shrink-0">ANNOUNCEMENT</span>
-      <span className="w-px h-[14px] bg-ink-15 mx-[10px] shrink-0" aria-hidden="true" />
+      <span className="w-px h-[14px] bg-ink-25 mx-[10px] shrink-0" aria-hidden="true" />
       <span className="text-caption text-ink truncate">{current.message}</span>
     </div>
   );

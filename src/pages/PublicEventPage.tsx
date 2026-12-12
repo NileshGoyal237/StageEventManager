@@ -65,7 +65,7 @@ function renderStageCard(hall: HallStatus, nowMs: number) {
   }
 
   return (
-    <article className="bg-sand rounded-lg p-5 flex flex-col justify-between min-h-[156px] md:min-h-[168px]">
+    <article className="bg-sand rounded-lg border border-ink-25 p-5 flex flex-col justify-between min-h-[156px] md:min-h-[172px]">
       <div className="flex items-center justify-between gap-3">
         <span className="type-eyebrow text-ink-45">STANDBY</span>
         <span className="type-eyebrow text-ink-45">{hall.code}</span>
@@ -123,7 +123,7 @@ export function PublicEventPage() {
 
   if (isError || !data) {
     return (
-      <AttendeeShell eventId={eventId} eventName="StageSync">
+      <AttendeeShell eventId={eventId} eventName="Samaaroh">
         <main className="max-w-container mx-auto px-5 md:px-10 py-10">
           <p className="type-eyebrow text-ink-45">CONNECTION ISSUE</p>
           <p className="mt-2 text-body text-ink-60">
@@ -152,12 +152,39 @@ export function PublicEventPage() {
 
   const isClosed = data.event.status === 'CLOSED';
   const isPublishedNotLive = data.event.status === 'PUBLISHED';
+  const showPersonalInvite = !freezeClock && !isClosed && !user;
+  const desktopLiveGridCols =
+    data.halls.length >= 3
+      ? 'md:grid-cols-2 xl:grid-cols-3'
+      : data.halls.length === 1 && data.up_next
+        ? 'md:grid-cols-[1.45fr_1fr]'
+        : 'md:grid-cols-2';
+
+  const personalInviteCard = showPersonalInvite ? (
+    <section
+      aria-label="Personal schedule invitation"
+      className="bg-sand rounded-lg px-5 py-4 border border-ink-25 flex flex-col gap-3"
+    >
+      <div>
+        <p className="type-eyebrow text-ink-45">PERSONAL SCHEDULE</p>
+        <p className="mt-1 text-body text-ink">
+          Pick the sessions you care about for live countdowns and targeted notices.
+        </p>
+      </div>
+      <Link
+        to={`/login?event=${encodeURIComponent(eventId)}`}
+        className="min-h-touch h-[44px] px-5 rounded-md bg-ink text-on-ink border border-ink text-button inline-flex items-center justify-center shrink-0 no-underline hover:opacity-90 transition-opacity duration-fast"
+      >
+        Track my sessions
+      </Link>
+    </section>
+  ) : null;
 
   return (
     <AttendeeShell eventId={eventId} eventName={data.event.name}>
-      <main className="w-full max-w-container mx-auto px-5 md:px-10 pt-4 md:pt-5">
+      <main className="w-full max-w-container mx-auto px-5 md:px-10 pt-4 md:pt-6">
         {isClosed && (
-          <div className="mb-5 bg-sand rounded-lg px-4 py-3 border border-ink-15 flex items-center justify-between gap-3">
+          <div className="mb-5 bg-sand rounded-lg px-4 py-3 border border-ink-25 flex items-center justify-between gap-3">
             <span className="text-caption text-ink">
               This event has concluded. Showing the final schedule summary.
             </span>
@@ -166,7 +193,7 @@ export function PublicEventPage() {
         )}
 
         {isPublishedNotLive && (
-          <div className="mb-5 bg-sand rounded-lg px-4 py-3 border border-ink-15 flex items-center justify-between gap-3">
+          <div className="mb-5 bg-sand rounded-lg px-4 py-3 border border-ink-25 flex items-center justify-between gap-3">
             <span className="text-caption text-ink">
               Published schedule · Planned timings shown ahead of event start.
             </span>
@@ -174,9 +201,19 @@ export function PublicEventPage() {
           </div>
         )}
 
-        {data.announcements.length > 0 && (
-          <div className="mb-5 md:mb-6">
-            <AnnouncementBar announcements={data.announcements} />
+        {(data.announcements.length > 0 || data.event.venue_name) && (
+          <div className="mb-5 md:mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0 max-w-full">
+              {data.announcements.length > 0 && (
+                <AnnouncementBar announcements={data.announcements} />
+              )}
+            </div>
+            {data.event.venue_name && (
+              <p className="hidden md:block type-eyebrow text-ink-45 shrink-0">
+                {data.event.venue_name}
+                {data.event.start_date ? ` · ${data.event.start_date}` : ''}
+              </p>
+            )}
           </div>
         )}
 
@@ -197,7 +234,7 @@ export function PublicEventPage() {
                 aria-hidden="true"
               />
               <span className="type-eyebrow text-ink-45">
-                {data.halls.length} HALLS · LOCAL TIME
+                {data.halls.length} {data.halls.length === 1 ? 'HALL' : 'HALLS'} · LOCAL TIME
               </span>
             </div>
           </div>
@@ -226,14 +263,22 @@ export function PublicEventPage() {
           </div>
 
           {/* Desktop side-by-side live cards */}
-          <div className="hidden md:grid md:grid-cols-2 md:gap-4 mt-5">
+          <div className={`hidden md:grid ${desktopLiveGridCols} md:gap-4 mt-5`}>
             {data.halls.map((hall) => (
               <div key={hall.id}>{renderStageCard(hall, nowMs)}</div>
             ))}
+            {data.halls.length === 1 && data.up_next && (
+              <UpNextCard
+                title={data.up_next.title}
+                hallName={data.up_next.hall_name}
+                startTimeLabel={formatTimeHHMM(data.up_next.estimated_start_time)}
+                startsInMinutes={upNextMinutes}
+              />
+            )}
           </div>
 
           {data.up_next && (
-            <div className="mt-3 md:mt-4">
+            <div className={`mt-3 md:mt-4 ${data.halls.length === 1 ? 'md:hidden' : ''}`}>
               <UpNextCard
                 title={data.up_next.title}
                 hallName={data.up_next.hall_name}
@@ -245,7 +290,7 @@ export function PublicEventPage() {
         </section>
 
         {/* Schedule (2fr) + Where to sit (1fr) */}
-        <div className="mt-8 md:mt-10 grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-8 md:gap-10 items-start">
+        <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8 lg:gap-10 items-start">
           <section aria-labelledby="schedule-heading">
             <SectionHeader
               eyebrow="01 / WHAT'S ON"
@@ -295,40 +340,40 @@ export function PublicEventPage() {
             <ScheduleTable sessions={filteredSessions} />
           </section>
 
-          <section aria-labelledby="where-to-sit-heading">
+          <section aria-labelledby="where-to-sit-heading" className="lg:sticky lg:top-6">
             <SectionHeader
               eyebrow="02 / FIND A SEAT"
               title="Where to sit"
               titleId="where-to-sit-heading"
               className="mb-4"
             />
-            <div className="flex flex-col gap-3 md:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-3 md:gap-4">
               {data.halls.map((hall) => (
                 <HallCard key={hall.id} hall={hall} />
               ))}
             </div>
+
+            {personalInviteCard && (
+              <div className="hidden lg:block mt-4">{personalInviteCard}</div>
+            )}
+
+            <div className="hidden lg:flex mt-4 rounded-lg border border-ink-25 bg-bg p-5 flex-col gap-2">
+              <p className="type-eyebrow text-ink-45">EVENT GUIDE</p>
+              <p className="text-body-medium text-ink">{data.event.name}</p>
+              {data.event.venue_name && (
+                <p className="text-caption text-ink-60">{data.event.venue_name}</p>
+              )}
+              <div className="pt-2 border-t border-ink-15 flex items-center justify-between text-caption text-ink-60 tabular-nums">
+                <span>{data.sessions.filter((s) => !s.is_break).length} sessions</span>
+                <span>{data.event.timezone}</span>
+              </div>
+            </div>
           </section>
         </div>
 
-        {/* Soft login banner for attendees (omitted in ?static=1 reference mode) */}
-        {!freezeClock && !isClosed && !user && (
-          <section
-            aria-label="Personal schedule invitation"
-            className="mt-8 md:mt-10 bg-sand rounded-lg px-5 py-4 border border-ink-15 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-          >
-            <div>
-              <p className="type-eyebrow text-ink-45">PERSONAL SCHEDULE</p>
-              <p className="mt-0.5 text-body text-ink">
-                Pick the sessions you care about for live countdowns and targeted notices.
-              </p>
-            </div>
-            <Link
-              to={`/login?event=${encodeURIComponent(eventId)}`}
-              className="min-h-touch h-[44px] px-5 rounded-md bg-ink text-on-ink text-button inline-flex items-center justify-center shrink-0 no-underline"
-            >
-              Track my sessions
-            </Link>
-          </section>
+        {/* Soft login banner for attendees on mobile/tablet (omitted in ?static=1 reference mode) */}
+        {personalInviteCard && (
+          <div className="lg:hidden mt-8">{personalInviteCard}</div>
         )}
       </main>
     </AttendeeShell>

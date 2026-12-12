@@ -15,18 +15,18 @@ export function TopBar({
   brandTo = '/',
 }: TopBarProps) {
   return (
-    <header className="w-full bg-bg">
+    <header className="w-full bg-bg border-b border-ink-25">
       <div className="max-w-container mx-auto px-5 md:px-10">
-        <div className="h-14 flex items-center justify-between gap-4 border-b border-ink-15">
+        <div className="h-14 flex items-center justify-between gap-4">
           <Link
             to={brandTo}
             className="min-h-touch flex flex-col justify-center md:flex-row md:items-center md:gap-3 rounded-sm no-underline text-ink"
           >
             <span className="text-[14px] leading-[18px] md:leading-[20px] font-semibold tracking-[-0.01em] text-ink">
-              StageSync
+              Samaaroh
             </span>
             <span
-              className="hidden md:inline-block h-[14px] w-px bg-ink-15"
+              className="hidden md:inline-block h-[14px] w-px bg-ink-25"
               aria-hidden="true"
             />
             <span className="text-caption text-ink-60 truncate max-w-[220px] sm:max-w-none">

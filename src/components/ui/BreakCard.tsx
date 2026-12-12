@@ -18,7 +18,7 @@ export function BreakCard({
   const clampedProgress = Math.min(100, Math.max(4, progressPercent));
 
   return (
-    <article className="bg-sand text-on-sand rounded-lg p-5 flex flex-col justify-between min-h-[156px] md:min-h-[168px]">
+    <article className="bg-sand text-on-sand rounded-lg border border-ink-25 p-5 flex flex-col justify-between min-h-[156px] md:min-h-[172px]">
       <div>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">

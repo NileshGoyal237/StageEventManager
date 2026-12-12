@@ -121,84 +121,86 @@ export function SettingsPage() {
           </Button>
         </div>
       ) : (
-        <div className="flex flex-col gap-8 max-w-[660px]">
-          <SectionHeader
-            eyebrow="01 / CONFIGURATION"
-            title="Event settings"
-            rightSlot={
-              <StatusPill
-                variant={
-                  data.event.status === 'LIVE'
-                    ? 'live'
-                    : data.event.status === 'PUBLISHED'
-                      ? 'published'
-                      : data.event.status === 'CLOSED'
-                        ? 'closed'
-                        : 'draft'
-                }
-              />
-            }
-          />
+        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-8 items-start">
+          <div>
+            <SectionHeader
+              eyebrow="01 / CONFIGURATION"
+              title="Event settings"
+              rightSlot={
+                <StatusPill
+                  variant={
+                    data.event.status === 'LIVE'
+                      ? 'live'
+                      : data.event.status === 'PUBLISHED'
+                        ? 'published'
+                        : data.event.status === 'CLOSED'
+                          ? 'closed'
+                          : 'draft'
+                  }
+                />
+              }
+            />
 
-          <form
-            onSubmit={handleSubmit(handleSave)}
-            className="flex flex-col gap-4"
-            noValidate
-          >
-            <Input
-              label="EVENT TITLE"
-              error={errors.name?.message}
-              {...register('name')}
-            />
-            <Textarea
-              label="DESCRIPTION"
-              error={errors.description?.message}
-              {...register('description')}
-            />
-            <Input
-              label="VENUE"
-              error={errors.venue_name?.message}
-              {...register('venue_name')}
-            />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form
+              onSubmit={handleSubmit(handleSave)}
+              className="rounded-lg border border-ink-25 bg-bg p-5 md:p-6 flex flex-col gap-4"
+              noValidate
+            >
               <Input
-                label="START DATE"
-                type="date"
-                error={errors.start_date?.message}
-                {...register('start_date')}
+                label="EVENT TITLE"
+                error={errors.name?.message}
+                {...register('name')}
+              />
+              <Textarea
+                label="DESCRIPTION"
+                error={errors.description?.message}
+                {...register('description')}
               />
               <Input
-                label="END DATE"
-                type="date"
-                error={errors.end_date?.message}
-                {...register('end_date')}
+                label="VENUE"
+                error={errors.venue_name?.message}
+                {...register('venue_name')}
               />
-            </div>
-            <Select label="TIMEZONE" {...register('timezone')}>
-              {TIMEZONES.map((tz) => (
-                <option key={tz} value={tz}>
-                  {tz}
-                </option>
-              ))}
-            </Select>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="START DATE"
+                  type="date"
+                  error={errors.start_date?.message}
+                  {...register('start_date')}
+                />
+                <Input
+                  label="END DATE"
+                  type="date"
+                  error={errors.end_date?.message}
+                  {...register('end_date')}
+                />
+              </div>
+              <Select label="TIMEZONE" {...register('timezone')}>
+                {TIMEZONES.map((tz) => (
+                  <option key={tz} value={tz}>
+                    {tz}
+                  </option>
+                ))}
+              </Select>
 
-            <div className="pt-2">
-              <Button type="submit" variant="primary" disabled={isSubmitting}>
-                Save settings
-              </Button>
-            </div>
-          </form>
+              <div className="pt-2">
+                <Button type="submit" variant="primary" disabled={isSubmitting}>
+                  Save settings
+                </Button>
+              </div>
+            </form>
+          </div>
 
           <section
             aria-labelledby="lifecycle-heading"
-            className="pt-6 border-t border-ink-15 flex flex-col gap-4"
+            className="flex flex-col gap-4"
           >
             <SectionHeader
               eyebrow="02 / LIFECYCLE"
               title="Event state"
               titleId="lifecycle-heading"
             />
-            <div className="bg-sand rounded-lg p-5 border border-ink-15 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-sand rounded-lg p-5 border border-ink-25 flex flex-col gap-4">
               <div>
                 <p className="text-body-medium text-ink">
                   {data.event.status === 'CLOSED'
@@ -207,14 +209,14 @@ export function SettingsPage() {
                       ? 'Draft event'
                       : 'Active public event'}
                 </p>
-                <p className="text-caption text-ink-60">
+                <p className="mt-1 text-caption text-ink-60">
                   {data.event.status === 'CLOSED'
                     ? 'Reopen to allow live stage updates again.'
                     : 'Closing locks live controls and shows a read-only summary.'}
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="pt-3 border-t border-ink-15 flex flex-wrap gap-2">
                 {data.event.status === 'CLOSED' ? (
                   <Button
                     variant="surface"

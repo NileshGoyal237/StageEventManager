@@ -18,8 +18,8 @@ export function FilterChip({
   const stateClasses = active
     ? 'bg-ink text-on-ink border-ink'
     : variant === 'hall'
-      ? 'bg-sand text-ink border-ink-15 hover:border-ink-45'
-      : 'bg-transparent text-ink border-ink-15 hover:bg-sand-50';
+      ? 'bg-sand text-ink border-ink-25 hover:border-ink-45'
+      : 'bg-transparent text-ink border-ink-25 hover:border-ink-45 hover:bg-sand-50';
 
   return (
     <button

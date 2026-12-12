@@ -1,5 +1,5 @@
 {
-  "$name": "StageSync Design Tokens",
+  "$name": "Samaaroh Design Tokens",
   "$version": "1.0.0",
   "color": {
     "ink":        { "$value": "#170F10", "$type": "color", "$description": "Coffee Bean. Primary text, live cards, primary buttons, icons" },
@@ -9,7 +9,8 @@
     "on-sand":    { "$value": "#170F10", "$type": "color", "$description": "Text on sand surfaces" },
     "ink-60":     { "$value": "rgba(23,15,16,0.60)", "$type": "color", "$description": "Secondary text" },
     "ink-45":     { "$value": "rgba(23,15,16,0.45)", "$type": "color", "$description": "Tertiary text, eyebrow labels, table headers" },
-    "ink-15":     { "$value": "rgba(23,15,16,0.15)", "$type": "color", "$description": "Hairline borders and dividers" },
+    "ink-25":     { "$value": "rgba(23,15,16,0.25)", "$type": "color", "$description": "Defined borders for cards, inputs, chips, and frames" },
+    "ink-15":     { "$value": "rgba(23,15,16,0.15)", "$type": "color", "$description": "Hairline borders and inner dividers" },
     "on-ink-60":  { "$value": "rgba(224,224,224,0.60)", "$type": "color", "$description": "Secondary text on ink surfaces" },
     "on-ink-20":  { "$value": "rgba(224,224,224,0.20)", "$type": "color", "$description": "Progress track on ink surfaces" },
     "sand-50":    { "$value": "rgba(210,208,178,0.50)", "$type": "color", "$description": "Soft sand tint (row hover, disabled)" }
@@ -59,6 +60,7 @@
   },
   "border": {
     "hairline": { "$value": "1px solid rgba(23,15,16,0.15)", "$type": "border" },
+    "defined":  { "$value": "1px solid rgba(23,15,16,0.25)", "$type": "border" },
     "strong":   { "$value": "1px solid #170F10", "$type": "border" }
   },
   "shadow": {
@@ -66,8 +68,8 @@
   },
   "layout": {
     "mobile":  { "width": "390px", "paddingX": "20px", "sectionGap": "32px", "cardGap": "12px" },
-    "desktop": { "maxWidth": "1100px", "paddingX": "40px", "sectionGap": "48px", "cardGap": "16px", "columns": "2fr / 1fr for Schedule and Where to sit" },
-    "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px" },
+    "desktop": { "maxWidth": "1360px", "paddingX": "40px", "sectionGap": "48px", "cardGap": "16px", "columns": "2fr / 1fr for Schedule and Where to sit" },
+    "breakpoints": { "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1280px" },
     "touchTarget": "44px"
   },
   "motion": {
@@ -78,8 +80,8 @@
   },
   "component": {
     "topBar": {
-      "height": "56px", "background": "bg", "borderBottom": "hairline",
-      "left": "Wordmark 'StageSync' (semibold 14px) + event name (regular 12px, ink-60), stacked on mobile, inline with a thin divider on desktop",
+      "height": "56px", "background": "bg", "borderBottom": "defined",
+      "left": "Wordmark 'Samaaroh' (semibold 14px) + event name (regular 12px, ink-60), stacked on mobile, inline with a thin divider on desktop",
       "right": "'Log in' text button with small arrow-up-right icon"
     },
     "announcementBar": {
@@ -156,6 +158,6 @@
     "countdownBlock":  { "background": "sand", "radius": "lg", "padding": "32px", "layout": "Days, Hours, Minutes, Seconds as countdown-xl numerals with eyebrow unit labels beneath, separated by thin vertical hairlines" },
     "seatStepper":     { "use": "Team console", "buttons": "-10 -5 -1 +1 +5 +10 as 44px ghost buttons in a row, numeric input in the middle, open/closed toggle as ink/sand switch" },
     "sidebar":         { "use": "Team and Manager console desktop", "width": "240px", "background": "bg", "borderRight": "hairline", "item": "height 40px, radius md, active item background sand" },
-    "footer":          { "left": "Wordmark 'StageSync' (semibold 12px)", "right": "Eyebrow 'PUBLIC EVENT GUIDE'", "borderTop": "hairline", "paddingY": "20px" }
+    "footer":          { "left": "Wordmark 'Samaaroh' (semibold 12px)", "right": "Eyebrow 'PUBLIC EVENT GUIDE'", "borderTop": "defined", "paddingY": "20px" }
   }
 }

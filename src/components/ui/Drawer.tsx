@@ -35,8 +35,8 @@ export function Drawer({
       aria-modal="true"
       aria-labelledby="drawer-title"
     >
-      <div className="w-full max-w-[460px] h-full bg-bg border-l border-ink-15 flex flex-col">
-        <div className="px-5 py-4 border-b border-ink-15 flex items-start justify-between gap-4">
+      <div className="w-full max-w-[460px] h-full bg-bg border-l border-ink-25 flex flex-col">
+        <div className="px-5 py-4 border-b border-ink-25 flex items-start justify-between gap-4">
           <div>
             {eyebrow && <p className="type-eyebrow text-ink-45">{eyebrow}</p>}
             <h3 id="drawer-title" className="mt-1 text-card-title text-ink">
@@ -47,7 +47,7 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="Close panel"
-            className="min-h-touch min-w-touch inline-flex items-center justify-center rounded-md border border-ink-15 text-caption font-medium text-ink hover:bg-sand-50"
+            className="min-h-touch min-w-touch inline-flex items-center justify-center rounded-md border border-ink-25 text-caption font-medium text-ink hover:bg-sand-50"
           >
             Close
           </button>
@@ -56,7 +56,7 @@ export function Drawer({
         <div className="flex-1 overflow-y-auto p-5">{children}</div>
 
         {footer && (
-          <div className="px-5 py-4 border-t border-ink-15 bg-bg">
+          <div className="px-5 py-4 border-t border-ink-25 bg-bg">
             {footer}
           </div>
         )}

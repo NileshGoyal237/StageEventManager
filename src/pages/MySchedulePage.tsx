@@ -136,13 +136,13 @@ export function MySchedulePage() {
           <div className="flex items-center gap-3">
             <Link
               to={`/e/${eventId}`}
-              className="min-h-touch h-[44px] px-4 rounded-md border border-ink-15 text-button text-ink inline-flex items-center hover:bg-sand-50 no-underline"
+              className="min-h-touch h-[44px] px-4 rounded-md border border-ink-25 text-button text-ink inline-flex items-center hover:border-ink-45 hover:bg-sand-50 no-underline"
             >
               Public guide
             </Link>
             <Link
               to={`/e/${eventId}/join`}
-              className="min-h-touch h-[44px] px-4 rounded-md bg-sand text-ink text-button inline-flex items-center hover:border hover:border-ink-15 no-underline"
+              className="min-h-touch h-[44px] px-4 rounded-md bg-sand border border-ink-25 text-ink text-button inline-flex items-center hover:border-ink-45 no-underline"
             >
               Change interests
             </Link>
@@ -178,51 +178,85 @@ export function MySchedulePage() {
             onAction={() => navigate(`/e/${eventId}/join`)}
           />
         ) : isSingleMode ? (
-          <section aria-labelledby="single-countdown-heading" className="flex flex-col gap-4">
-            <SectionHeader
-              eyebrow="PRIORITY SESSION"
-              title={singleSession.title}
-              titleId="single-countdown-heading"
-              rightSlot={<StatusPill variant={STATUS_PILL[singleSession.status]} />}
-            />
-
-            {singleSession.status === 'DONE' ? (
-              <div className="bg-sand rounded-lg p-8 border border-ink-15">
-                <p className="type-eyebrow text-ink-45">SESSION STATUS</p>
-                <p className="mt-2 text-display text-ink">Completed</p>
-                <p className="mt-1 text-body text-ink-60">
-                  {singleSession.hall_name} · Ended at{' '}
-                  {formatTimeHHMM(singleSession.estimated_start_time)}
-                </p>
-              </div>
-            ) : singleSession.status === 'CANCELLED' ? (
-              <div className="bg-sand rounded-lg p-8 border border-ink-15">
-                <p className="type-eyebrow text-ink-45">SESSION STATUS</p>
-                <p className="mt-2 text-display text-ink line-through">Cancelled</p>
-                <p className="mt-1 text-body text-ink-60">
-                  Check the public schedule for alternative sessions.
-                </p>
-              </div>
-            ) : (
-              <CountdownBlock
-                remainingSeconds={
-                  singleSession.status === 'LIVE'
-                    ? 0
-                    : Math.max(
-                        0,
-                        (Date.parse(singleSession.estimated_start_time) - nowMs) /
-                          1000,
-                      )
-                }
-                liveText={`Now live in ${singleSession.hall_name}`}
-                eyebrow={`STARTS AT ${formatTimeHHMM(
-                  singleSession.estimated_start_time,
-                )} · ${singleSession.hall_name.toUpperCase()}`}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
+            <section aria-labelledby="single-countdown-heading" className="flex flex-col gap-4">
+              <SectionHeader
+                eyebrow="PRIORITY SESSION"
+                title={singleSession.title}
+                titleId="single-countdown-heading"
+                rightSlot={<StatusPill variant={STATUS_PILL[singleSession.status]} />}
               />
-            )}
-          </section>
+
+              {singleSession.status === 'DONE' ? (
+                <div className="bg-sand rounded-lg p-8 border border-ink-25">
+                  <p className="type-eyebrow text-ink-45">SESSION STATUS</p>
+                  <p className="mt-2 text-display text-ink">Completed</p>
+                  <p className="mt-1 text-body text-ink-60">
+                    {singleSession.hall_name} · Ended at{' '}
+                    {formatTimeHHMM(singleSession.estimated_start_time)}
+                  </p>
+                </div>
+              ) : singleSession.status === 'CANCELLED' ? (
+                <div className="bg-sand rounded-lg p-8 border border-ink-25">
+                  <p className="type-eyebrow text-ink-45">SESSION STATUS</p>
+                  <p className="mt-2 text-display text-ink line-through">Cancelled</p>
+                  <p className="mt-1 text-body text-ink-60">
+                    Check the public schedule for alternative sessions.
+                  </p>
+                </div>
+              ) : (
+                <CountdownBlock
+                  remainingSeconds={
+                    singleSession.status === 'LIVE'
+                      ? 0
+                      : Math.max(
+                          0,
+                          (Date.parse(singleSession.estimated_start_time) - nowMs) /
+                            1000,
+                        )
+                  }
+                  liveText={`Now live in ${singleSession.hall_name}`}
+                  eyebrow={`STARTS AT ${formatTimeHHMM(
+                    singleSession.estimated_start_time,
+                  )} · ${singleSession.hall_name.toUpperCase()}`}
+                />
+              )}
+            </section>
+
+            <section aria-labelledby="single-feed-heading">
+              <SectionHeader
+                eyebrow="02 / NOTICES"
+                title="Announcements"
+                titleId="single-feed-heading"
+              />
+
+              {data.announcements.length === 0 ? (
+                <EmptyState
+                  eyebrow="ALL QUIET"
+                  message="No targeted notices for your session right now."
+                />
+              ) : (
+                <div className="flex flex-col gap-3" aria-live="polite">
+                  {data.announcements.map((a) => (
+                    <article
+                      key={a.id}
+                      className="bg-sand rounded-lg p-4 border border-ink-25"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <StatusPill variant="upcoming" label={a.target} />
+                        <span className="text-caption text-ink-60 tabular-nums">
+                          {formatTimeHHMM(a.created_at)}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-body text-ink">{a.message}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-8 items-start">
             <section aria-labelledby="timeline-heading" className="flex flex-col gap-4">
               {nextUpcoming && (
                 <UpNextCard
@@ -245,20 +279,25 @@ export function MySchedulePage() {
                 titleId="timeline-heading"
               />
 
-              <div className="border-t border-ink-15">
-                {selectedSessions.map((s) => {
+              <div className="rounded-lg border border-ink-25 bg-bg overflow-hidden">
+                {selectedSessions.map((s, idx) => {
                   const hasClash = clashes.has(s.id);
                   const shift = Math.round(
                     (Date.parse(s.estimated_start_time) -
                       Date.parse(s.scheduled_start_time)) /
                       60000,
                   );
+                  const isLast = idx === selectedSessions.length - 1;
 
                   return (
                     <div
                       key={s.id}
-                      className={`min-h-[60px] py-3 px-3 border-b border-ink-15 flex items-center justify-between gap-3 ${
-                        s.status === 'LIVE' ? 'bg-sand rounded-sm my-1 border-b-0' : ''
+                      className={`min-h-[60px] py-3 px-4 flex items-center justify-between gap-3 ${
+                        s.status === 'LIVE'
+                          ? 'bg-sand border border-ink-25 rounded-sm mx-2 my-1.5'
+                          : !isLast
+                            ? 'border-b border-ink-15'
+                            : ''
                       }`}
                     >
                       <div className="flex items-center gap-4 min-w-0">
@@ -313,7 +352,7 @@ export function MySchedulePage() {
                   {data.announcements.map((a) => (
                     <article
                       key={a.id}
-                      className="bg-sand rounded-lg p-4 border border-ink-15"
+                      className="bg-sand rounded-lg p-4 border border-ink-25"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <StatusPill variant="upcoming" label={a.target} />

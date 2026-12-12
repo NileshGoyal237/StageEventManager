@@ -96,13 +96,13 @@ export function OrganiserShell({
 
   const renderSidebarContent = (onNavigate?: () => void) => (
     <div className="flex flex-col h-full">
-      <div className="pb-4 border-b border-ink-15">
+      <div className="pb-4 border-b border-ink-25">
         <Link
           to="/dashboard"
           onClick={onNavigate}
           className="text-[14px] font-semibold text-ink no-underline"
         >
-          StageSync
+          Samaaroh
         </Link>
         <p className="mt-0.5 type-eyebrow text-ink-45">ORGANISER CONSOLE</p>
 
@@ -125,7 +125,7 @@ export function OrganiserShell({
                   );
                 }
               }}
-              className="w-full h-10 px-3 rounded-md bg-bg border border-ink-15 text-caption font-medium text-ink focus:outline-none focus:border-ink"
+              className="w-full h-10 px-3 rounded-md bg-bg border border-ink-25 text-caption font-medium text-ink focus:outline-none focus:border-ink"
             >
               <option value="">All events</option>
               {events.map((item) => (
@@ -219,20 +219,20 @@ export function OrganiserShell({
 
       <div className="flex-1 flex flex-col md:flex-row">
         {/* Desktop 240px left sidebar */}
-        <aside className="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:border-r md:border-ink-15 md:bg-bg md:p-5">
+        <aside className="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:border-r md:border-ink-25 md:bg-bg md:p-5">
           {renderSidebarContent()}
         </aside>
 
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Top breadcrumb bar */}
-          <header className="w-full border-b border-ink-15 bg-bg">
-            <div className="max-w-container mx-auto px-5 md:px-10 h-14 flex items-center justify-between gap-3">
+          <header className="w-full border-b border-ink-25 bg-bg">
+            <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 lg:px-10 h-14 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
                   aria-label="Open navigation menu"
-                  className="md:hidden min-h-touch min-w-touch px-3 rounded-md border border-ink-15 text-caption font-medium text-ink inline-flex items-center justify-center"
+                  className="md:hidden min-h-touch min-w-touch px-3 rounded-md border border-ink-25 text-caption font-medium text-ink inline-flex items-center justify-center"
                 >
                   Menu
                 </button>
@@ -268,7 +268,7 @@ export function OrganiserShell({
             </div>
           </header>
 
-          <main className="flex-1 w-full max-w-container mx-auto px-5 md:px-10 py-6 md:py-8">
+          <main className="flex-1 w-full max-w-[1440px] mx-auto px-5 md:px-8 lg:px-10 py-6 md:py-8">
             {children}
           </main>
         </div>

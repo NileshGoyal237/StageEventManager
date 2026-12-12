@@ -20,7 +20,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         <select
           ref={ref}
           id={selectId}
-          className={`min-h-touch h-[44px] px-[14px] rounded-md bg-bg border border-ink-15 text-body text-ink focus:outline-none focus:border-ink transition-colors duration-fast ease-editorial ${className}`}
+          className={`min-h-touch h-[44px] px-[14px] rounded-md bg-bg border border-ink-25 text-body text-ink focus:outline-none focus:border-ink transition-colors duration-fast ease-editorial ${className}`}
           {...props}
         >
           {children}
@@ -54,7 +54,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         <textarea
           ref={ref}
           id={areaId}
-          className={`min-h-[88px] py-3 px-[14px] rounded-md bg-bg border border-ink-15 text-body text-ink placeholder:text-ink-45 focus:outline-none focus:border-ink transition-colors duration-fast ease-editorial ${className}`}
+          className={`min-h-[88px] py-3 px-[14px] rounded-md bg-bg border border-ink-25 text-body text-ink placeholder:text-ink-45 focus:outline-none focus:border-ink transition-colors duration-fast ease-editorial ${className}`}
           {...props}
         />
         {error && <p className="text-caption text-ink">{error}</p>}

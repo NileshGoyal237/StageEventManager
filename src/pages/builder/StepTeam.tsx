@@ -50,46 +50,46 @@ export function StepTeam({ eventId, members, onChanged }: StepTeamProps) {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-[680px]">
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-6 items-start">
       <form
         onSubmit={handleInvite}
-        className="bg-sand rounded-lg p-5 border border-ink-15 flex flex-col gap-4"
+        className="bg-sand rounded-lg p-5 border border-ink-25 flex flex-col gap-4"
         noValidate
       >
         <p className="type-eyebrow text-ink-45">INVITE STAFF</p>
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px_auto] gap-3 items-end">
-          <Input
-            label="EMAIL ADDRESS"
-            type="email"
-            placeholder="teammate@domain.com"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            error={error}
-          />
-          <Select
-            label="ROLE"
-            value={role}
-            onChange={(e) => setRole(e.target.value as 'MANAGER' | 'TEAM')}
-          >
-            <option value="TEAM">Organising Team</option>
-            <option value="MANAGER">Manager</option>
-          </Select>
-          <Button type="submit" variant="primary">
-            Invite
-          </Button>
-        </div>
+        <Input
+          label="EMAIL ADDRESS"
+          type="email"
+          placeholder="teammate@domain.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          error={error}
+        />
+        <Select
+          label="ROLE"
+          value={role}
+          onChange={(e) => setRole(e.target.value as 'MANAGER' | 'TEAM')}
+        >
+          <option value="TEAM">Organising Team</option>
+          <option value="MANAGER">Manager</option>
+        </Select>
+        <Button type="submit" variant="primary" fullWidth>
+          Invite
+        </Button>
       </form>
 
-      <div className="flex flex-col">
-        <div className="pb-2 border-b border-ink-15 type-eyebrow text-ink-45 flex items-center justify-between">
+      <div className="rounded-lg border border-ink-25 bg-bg overflow-hidden">
+        <div className="px-4 py-3 border-b border-ink-25 bg-sand-50 type-eyebrow text-ink-45 flex items-center justify-between">
           <span>TEAM MEMBERS ({members.length})</span>
           <span>ROLE & STATUS</span>
         </div>
 
-        {members.map((m) => (
+        {members.map((m, idx) => (
           <div
             key={m.id}
-            className="min-h-[56px] py-3 border-b border-ink-15 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            className={`min-h-[56px] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+              idx < members.length - 1 ? 'border-b border-ink-15' : ''
+            }`}
           >
             <div className="min-w-0">
               <p className="text-body-medium text-ink truncate">{m.email}</p>
