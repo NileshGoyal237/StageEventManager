@@ -30,6 +30,7 @@ import type {
 } from '@/api/types';
 import {
   Button,
+  CsvImportDrawer,
   Drawer,
   Input,
   Select,
@@ -37,6 +38,7 @@ import {
   useToast,
   type StatusPillVariant,
 } from '@/components/ui';
+import { downloadSampleCsv } from '@/utils/sessionCsv';
 import { formatTimeHHMM } from '@/utils/time';
 
 const STATUS_TO_PILL: Record<SessionStatus, StatusPillVariant> = {
@@ -220,6 +222,7 @@ export function ManagerSchedulePanel({
 }: ManagerSchedulePanelProps) {
   const { showToast } = useToast();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [csvDrawerOpen, setCsvDrawerOpen] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -329,26 +332,40 @@ export function ManagerSchedulePanel({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-body text-ink-60">
-          Edit live timings inline, drag to reorder, or add a session mid-event.
+          Edit live timings inline, drag to reorder, add a session, or import a CSV schedule.
         </p>
-        <Button
-          variant="primary"
-          onClick={() => {
-            reset({
-              title: '',
-              category: 'Music',
-              hall_id: halls[0]?.id ?? '',
-              date: defaultDate,
-              start_time: '16:00',
-              duration_minutes: 30,
-            });
-            setDrawerOpen(true);
-          }}
-        >
-          Add session
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="ghost"
+            onClick={() => {
+              downloadSampleCsv(defaultDate, halls);
+              showToast('Downloaded sample.csv');
+            }}
+          >
+            Download sample.csv
+          </Button>
+          <Button variant="surface" onClick={() => setCsvDrawerOpen(true)}>
+            Import CSV
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => {
+              reset({
+                title: '',
+                category: 'Music',
+                hall_id: halls[0]?.id ?? '',
+                date: defaultDate,
+                start_time: '16:00',
+                duration_minutes: 30,
+              });
+              setDrawerOpen(true);
+            }}
+          >
+            Add session
+          </Button>
+        </div>
       </div>
 
       <DndContext
@@ -435,6 +452,33 @@ export function ManagerSchedulePanel({
           </div>
         </form>
       </Drawer>
+
+      <CsvImportDrawer
+        open={csvDrawerOpen}
+        eventId={eventId}
+        defaultDate={defaultDate}
+        halls={halls}
+        onClose={() => setCsvDrawerOpen(false)}
+        onImported={async (res) => {
+          await onChanged();
+          showToast(
+            `Imported ${res.importedCount} ${
+              res.importedCount === 1 ? 'session' : 'sessions'
+            }`,
+            {
+              durationMs: 5000,
+              action: {
+                label: 'Undo',
+                onClick: async () => {
+                  await restoreDbSnapshot(res.snapshot);
+                  await onChanged();
+                  showToast('Import undone');
+                },
+              },
+            },
+          );
+        }}
+      />
     </div>
   );
 }

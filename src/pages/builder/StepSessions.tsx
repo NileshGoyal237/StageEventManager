@@ -28,6 +28,7 @@ import type {
 import {
   Button,
   ConfirmDialog,
+  CsvImportDrawer,
   Drawer,
   EmptyState,
   FilterChip,
@@ -37,6 +38,7 @@ import {
   Textarea,
   useToast,
 } from '@/components/ui';
+import { downloadSampleCsv } from '@/utils/sessionCsv';
 import { formatTimeHHMM } from '@/utils/time';
 
 const CATEGORY_SUGGESTIONS = [
@@ -242,6 +244,7 @@ export function StepSessions({
   const { showToast } = useToast();
   const [viewMode, setViewMode] = useState<'list' | 'timeline'>('list');
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [csvDrawerOpen, setCsvDrawerOpen] = useState(false);
   const [editing, setEditing] = useState<SessionRecord | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<SessionRecord | null>(null);
   const [participants, setParticipants] = useState<SessionParticipant[]>([]);
@@ -409,10 +412,50 @@ export function StepSessions({
 
   if (halls.length === 0) {
     return (
-      <EmptyState
-        eyebrow="HALL REQUIRED"
-        message="Add at least one hall in Step 2 before creating sessions."
-      />
+      <div className="flex flex-col gap-4">
+        <div className="bg-sand rounded-lg p-6 md:p-8 flex flex-col items-start gap-3 border border-ink-25">
+          <p className="type-eyebrow text-ink-45">ADD OR IMPORT SESSIONS</p>
+          <p className="text-body text-ink max-w-[540px]">
+            Add a hall in Step 2 first, or import a CSV file to create sessions and their halls automatically.
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <Button variant="primary" onClick={() => setCsvDrawerOpen(true)}>
+              Import CSV
+            </Button>
+            <Button
+              variant="surface"
+              onClick={() => {
+                downloadSampleCsv(defaultDate, halls);
+                showToast('Downloaded sample.csv');
+              }}
+            >
+              Download sample.csv
+            </Button>
+          </div>
+        </div>
+
+        <CsvImportDrawer
+          open={csvDrawerOpen}
+          eventId={eventId}
+          defaultDate={defaultDate}
+          halls={halls}
+          onClose={() => setCsvDrawerOpen(false)}
+          onImported={async (res) => {
+            await onChanged();
+            showToast(
+              `Imported ${res.importedCount} ${
+                res.importedCount === 1 ? 'session' : 'sessions'
+              }${
+                res.createdHallsCount > 0
+                  ? ` and ${res.createdHallsCount} ${
+                      res.createdHallsCount === 1 ? 'hall' : 'halls'
+                    }`
+                  : ''
+              }`,
+            );
+          }}
+        />
+      </div>
     );
   }
 
@@ -436,9 +479,23 @@ export function StepSessions({
           </FilterChip>
         </div>
 
-        <Button variant="primary" onClick={() => openAddDrawer()}>
-          Add session
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="ghost"
+            onClick={() => {
+              downloadSampleCsv(defaultDate, halls);
+              showToast('Downloaded sample.csv');
+            }}
+          >
+            Download sample.csv
+          </Button>
+          <Button variant="surface" onClick={() => setCsvDrawerOpen(true)}>
+            Import CSV
+          </Button>
+          <Button variant="primary" onClick={() => openAddDrawer()}>
+            Add session
+          </Button>
+        </div>
       </div>
 
       {overlaps.size > 0 && (
@@ -686,6 +743,28 @@ export function StepSessions({
         confirmLabel="Delete session"
         onConfirm={() => void handleDelete()}
         onCancel={() => setConfirmDelete(null)}
+      />
+
+      <CsvImportDrawer
+        open={csvDrawerOpen}
+        eventId={eventId}
+        defaultDate={defaultDate}
+        halls={halls}
+        onClose={() => setCsvDrawerOpen(false)}
+        onImported={async (res) => {
+          await onChanged();
+          showToast(
+            `Imported ${res.importedCount} ${
+              res.importedCount === 1 ? 'session' : 'sessions'
+            }${
+              res.createdHallsCount > 0
+                ? ` and ${res.createdHallsCount} ${
+                    res.createdHallsCount === 1 ? 'hall' : 'halls'
+                  }`
+                : ''
+            }`,
+          );
+        }}
       />
     </div>
   );
